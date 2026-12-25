@@ -164,7 +164,8 @@ const out = {};
       <text x="22" y="37" class="ct" style="font-size:22px;font-weight:800">${esc(me.name)}</text>
       <text x="278" y="36" text-anchor="end" class="cp" style="font-size:13px">✦ AI</text>
       <rect x="22" y="56" width="256" height="264" rx="16" fill="url(#art)" stroke="#fff" stroke-opacity=".45"/>
-      <image x="22" y="57" width="256" height="263" preserveAspectRatio="xMidYMax slice" href="${png("main")}"/>
+      <image x="22" y="56" width="256" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#artClip)" href="${png("main")}"/>
+      <rect x="22" y="56" width="256" height="264" rx="16" fill="none" stroke="#fff" stroke-opacity=".45"/>
       <text x="150" y="342" text-anchor="middle" class="ct" style="font-size:10px;letter-spacing:2px;opacity:.85">${esc(me.card.tagline.toUpperCase())} · SINCE ${stats.createdAt.slice(0, 4)}</text>
       ${rows}
       <g clip-path="url(#cardClip)" style="mix-blend-mode:screen">
@@ -199,6 +200,7 @@ const out = {};
       <stop offset=".5" stop-color="#fff" stop-opacity=".4"/><stop offset=".7" stop-color="${LILAC}" stop-opacity=".28"/>
       <stop offset="1" stop-color="${PINK}" stop-opacity="0"/></linearGradient>
     <clipPath id="cardClip"><rect width="300" height="440" rx="20"/></clipPath>
+    <clipPath id="artClip"><rect x="22" y="56" width="256" height="264" rx="16"/></clipPath>
   </defs>`);
 }
 
