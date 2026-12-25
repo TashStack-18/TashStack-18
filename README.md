@@ -1,11 +1,11 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=1c366240" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=44a4dd68" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/about.svg?v=b1aa32e7" width="100%" alt="About me: I'm a second-year CSE (AI &amp; ML) student at Jain University who enjoys turning rough ideas into software people can actually use. I'm exploring AI, LLMs, agentic AI and full-stack development, and I like to understand why something works, not just get it running. Building is how I learn: a private mood journal, an AI tourism and safety platform, and Bayora, which took 🥉 at Hack in the Hills 2026. Beyond class I love hackathons and presentation design. Currently open to AI/ML and software internships, where I can work on real products and keep learning by doing. Curious enough to start. Stubborn enough to finish.">
+  <img src="./assets/generated/about.svg?v=89341b22" width="100%" alt="About me: I'm a second-year CSE (AI &amp; ML) student at Jain University who enjoys turning rough ideas into software people can actually use. I'm exploring AI, LLMs and agentic AI and learning full-stack development, and I like to understand why something works, not just get it running. Building is how I learn: a private mood journal, an AI tourism and safety platform, and Bayora, which took 🥉 at Hack in the Hills 2026. Beyond class I love hackathons and making slides that explain ideas simply. Currently open to AI/ML, software and full-stack internships, where I can work on real products and keep learning by doing. Curious enough to start. Stubborn enough to finish.">
 </p>
 
 <p align="center">
@@ -30,11 +30,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=c60543e1" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=49baa2f3" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=21c20504" width="100%" alt="226 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=698c3a2a" width="100%" alt="227 contributions in the last year">
 </p>
 
 <p align="center">
