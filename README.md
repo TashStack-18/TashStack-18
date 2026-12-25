@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg" width="100%" alt="210 contributions in the last year">
+  <img src="./assets/generated/graph.svg" width="100%" alt="211 contributions in the last year">
 </p>
 
 <p align="center">
