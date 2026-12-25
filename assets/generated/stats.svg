@@ -36,7 +36,7 @@
     <text x="30" y="48" class="h">GitHub stats</text>
     <text x="870" y="46" text-anchor="end" class="s">updated 2026-12-25</text>
     <text x="30" y="84" class="k">ACTIVITY</text><g class="in" style="animation-delay:0.40s"><circle cx="34" cy="108" r="3.5" fill="url(#line)"/>
-      <text x="48" y="113" class="b">187 commits this year</text></g><g class="in" style="animation-delay:0.52s"><circle cx="34" cy="133" r="3.5" fill="url(#line)"/>
+      <text x="48" y="113" class="b">188 commits this year</text></g><g class="in" style="animation-delay:0.52s"><circle cx="34" cy="133" r="3.5" fill="url(#line)"/>
       <text x="48" y="138" class="b">10 pull requests</text></g><g class="in" style="animation-delay:0.64s"><circle cx="34" cy="158" r="3.5" fill="url(#line)"/>
       <text x="48" y="163" class="b">0 issues</text></g><g class="in" style="animation-delay:0.76s"><circle cx="34" cy="183" r="3.5" fill="url(#line)"/>
       <text x="48" y="188" class="b">Joined Oct 2025</text></g><text x="330" y="84" class="k">COMMUNITY</text><g class="in" style="animation-delay:0.60s"><circle cx="334" cy="108" r="3.5" fill="url(#line)"/>
@@ -45,8 +45,8 @@
       <text x="348" y="163" class="b">Starred 1</text></g><g class="in" style="animation-delay:0.96s"><circle cx="334" cy="183" r="3.5" fill="url(#line)"/>
       <text x="348" y="188" class="b">2 forks</text></g><text x="630" y="84" class="k">BUILDING</text><g class="in" style="animation-delay:0.80s"><circle cx="634" cy="108" r="3.5" fill="url(#line)"/>
       <text x="648" y="113" class="b">12 public repos</text></g><g class="in" style="animation-delay:0.92s"><circle cx="634" cy="133" r="3.5" fill="url(#line)"/>
-      <text x="648" y="138" class="b">28 active days</text></g><g class="in" style="animation-delay:1.04s"><circle cx="634" cy="158" r="3.5" fill="url(#line)"/>
-      <text x="648" y="163" class="b">Current streak: 0 days</text></g><g class="in" style="animation-delay:1.16s"><circle cx="634" cy="183" r="3.5" fill="url(#line)"/>
+      <text x="648" y="138" class="b">29 active days</text></g><g class="in" style="animation-delay:1.04s"><circle cx="634" cy="158" r="3.5" fill="url(#line)"/>
+      <text x="648" y="163" class="b">Current streak: 1 day</text></g><g class="in" style="animation-delay:1.16s"><circle cx="634" cy="183" r="3.5" fill="url(#line)"/>
       <text x="648" y="188" class="b">Best streak: 4 days</text></g>
     <path d="M30 218H870" stroke="url(#wash)" stroke-opacity=".5"/>
     <text x="30" y="246" class="k">MOST USED LANGUAGES</text>
@@ -1540,9 +1540,9 @@
       <path d="M797 393.20000000000005l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#8a7ab0"/>
       <path d="M790.4 396.80000000000007l6.6 3.6v2l-6.6 -3.6z" fill="#8a7ab0"/><path d="M790.4 396.80000000000007l6.6 3.6v2l-6.6 -3.6z" fill="#000" opacity=".22"/>
       <path d="M797 400.40000000000003l6.6 -3.6v2l-6.6 3.6z" fill="#8a7ab0"/><path d="M797 400.40000000000003l6.6 -3.6v2l-6.6 3.6z" fill="#000" opacity=".4"/>
-    </g></g><g class="in" style="animation-delay:1.90s"><g opacity="0.28">
-      <path d="M810.2 393.20000000000005l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#8a7ab0"/>
-      <path d="M803.6 396.80000000000007l6.6 3.6v2l-6.6 -3.6z" fill="#8a7ab0"/><path d="M803.6 396.80000000000007l6.6 3.6v2l-6.6 -3.6z" fill="#000" opacity=".22"/>
-      <path d="M810.2 400.40000000000003l6.6 -3.6v2l-6.6 3.6z" fill="#8a7ab0"/><path d="M810.2 400.40000000000003l6.6 -3.6v2l-6.6 3.6z" fill="#000" opacity=".4"/>
+    </g></g><g class="in" style="animation-delay:1.90s"><g opacity="1">
+      <path d="M810.2 387.20000000000005l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#c9a7ff"/>
+      <path d="M803.6 390.80000000000007l6.6 3.6v8l-6.6 -3.6z" fill="#c9a7ff"/><path d="M803.6 390.80000000000007l6.6 3.6v8l-6.6 -3.6z" fill="#000" opacity=".22"/>
+      <path d="M810.2 394.40000000000003l6.6 -3.6v8l-6.6 3.6z" fill="#c9a7ff"/><path d="M810.2 394.40000000000003l6.6 -3.6v8l-6.6 3.6z" fill="#000" opacity=".4"/>
     </g></g>
-    <text x="30" y="430" class="s">Busiest day: 63 · Average on active days: 7.5</text></svg>
+    <text x="30" y="430" class="s">Busiest day: 63 · Average on active days: 7.2</text></svg>
