@@ -28,24 +28,24 @@
   },
   "about": [
     [
-      "Studying",
-      "2nd-year B.Tech CSE (AI & ML), Jain University"
+      "🧠",
+      "**CSE (AI & ML) student** in my second year at Jain University, with a strong interest in AI and software development"
     ],
     [
-      "Focus",
-      "AI, software development, problem-solving"
+      "🤖",
+      "Teaching myself to build with **Generative AI, LLMs and agentic AI**, alongside full-stack development"
     ],
     [
-      "Building",
-      "Projects, hackathons and emerging tech"
+      "🏆",
+      "Took 🥉 at **Hack in the Hills 2026** out of 16,000+, and qualified for Round 2 of the **Smart India Hackathon**"
     ],
     [
-      "Solving",
-      "Turning ideas into practical solutions"
+      "🚀",
+      "I love **building projects** and joining hackathons, exploring new tech and turning ideas into practical solutions"
     ],
     [
-      "Presenting",
-      "Clear, engaging visual communication"
+      "🎨",
+      "**Presentation design** and visual communication: clear, engaging slides that get ideas across"
     ]
   ],
   "icons": [
@@ -80,26 +80,6 @@
     [
       "css",
       "CSS"
-    ],
-    [
-      "git",
-      "Git"
-    ],
-    [
-      "github",
-      "GitHub"
-    ],
-    [
-      "vscode",
-      "VS Code"
-    ],
-    [
-      "nextjs",
-      "Next.js"
-    ],
-    [
-      "nestjs",
-      "NestJS"
     ]
   ],
   "tools": [
@@ -211,5 +191,6 @@
         "AI-Assisted Development"
       ]
     }
-  ]
+  ],
+  "cycle": "LEARN → BUILD → IMPROVE → SHIP"
 }

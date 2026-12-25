@@ -1,4 +1,4 @@
-name: Daily profile refresh
+name: Daily bot
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["profile.json", "scripts/**", "assets/avatars/**"]
+    paths: ["profile.json", "scripts/**", "assets/avatars/**", "daily-bot/bot.mjs"]
 
 permissions:
   contents: write
@@ -17,8 +17,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Rebuild the pictures with today's stats
-        run: node scripts/build.mjs
+      - name: Redraw the pictures and write today's log line
+        run: node daily-bot/bot.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "Tashvi Adhlakha"
           git config user.email "236082888+TashStack-18@users.noreply.github.com"
-          git add -A assets/generated assets/raw/icons.svg README.md
+          git add -A assets/generated assets/raw/icons.svg README.md daily-bot/log.md
           git diff --cached --quiet && exit 0
-          git commit -m "Refresh profile stats for $(date -u +%F)"
+          git commit -m "Daily bot: update for $(TZ=Asia/Kolkata date +%F)"
           git push

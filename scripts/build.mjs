@@ -213,12 +213,31 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
 
 // ---- 2. about, with the framed portrait --------------------------
 {
-  // Each point is [bold word, short line] in profile.json.
-  const items = me.about.map(([lead, text], i) => fade(0.5 + i * 0.3, `
-    <circle cx="37" cy="${87 + i * 40}" r="5" fill="url(#line)"/>
-    <text x="54" y="${92 + i * 40}" class="k" style="font-size:13px">${esc(lead.toUpperCase())}</text>
-    <text x="182" y="${92 + i * 40}" class="b" style="font-size:16px;font-weight:600">${esc(text)}</text>`)).join("");
-  const h = Math.max(290, 84 + me.about.length * 40 + 20);
+  // Each point in profile.json is [emoji, sentence]. Words between **stars** are highlighted.
+  // Long sentences wrap onto a second line by themselves.
+  let y = 86;
+  const points = me.about.map(([icon, text], i) => {
+    const parts = text.split("**");
+    const words = parts.flatMap((part, n) => part.split(" ").filter(Boolean).map((word, k) =>
+      ({ word, bold: n % 2 === 1, glue: k === 0 && n > 0 && !part.startsWith(" ") && !parts[n - 1].endsWith(" ") })));
+    const lines = [[]];
+    let length = 0;
+    for (const w of words) {
+      if (length + w.word.length > 66 && !w.glue) { lines.push([]); length = 0; }
+      lines.at(-1).push(w);
+      length += w.word.length + 1;
+    }
+    const top = y;
+    y += lines.length * 22 + 16;
+    return fade(0.5 + i * 0.35, `<text x="28" y="${top}" style="font-size:17px">${icon}</text>` + lines.map((line, n) =>
+      `<text x="62" y="${top + n * 22}" class="b" style="font-size:15px">${line.map((w, k) =>
+        `<tspan${w.bold ? ' class="cp"' : ""}>${k && !w.glue ? " " : ""}${esc(w.word)}</tspan>`).join("")}</text>`).join(""));
+  }).join("");
+  const chainY = y - 4;
+  const items = points + fade(2.4, `<rect x="28" y="${chainY}" width="${me.cycle.length * 8.6 + 26}" height="30" rx="9" fill="url(#wash)" fill-opacity=".18" stroke="url(#line)"/>
+    <text x="41" y="${chainY + 20}" class="b" style="font-family:Consolas,monospace;font-size:14px;font-weight:700">${esc(me.cycle)}</text>
+    <text x="${me.cycle.length * 8.6 + 64}" y="${chainY + 20}" class="s" style="font-style:italic;font-size:14px">…repeat.</text>`);
+  const h = Math.max(290, chainY + 62);
 
   out.about = svg(900, h, `${panel(6, 6, 620, h - 20)}
     <text x="30" y="48" class="h">About me</text>
@@ -285,21 +304,17 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
   const strip = readFileSync("assets/raw/icons.svg").toString("base64");
   // The strip holds every icon side by side, 56.25 apart and 48 wide; each row shows a slice of it.
   const natural = (me.icons.length * 300 - 44) * 0.1875;
-  const perRow = Math.ceil(me.icons.length / 2);
-  const cell = 122;
-  const size = 68;
-  const rows = [me.icons.slice(0, perRow), me.icons.slice(perRow)];
-  const body = rows.map((row, r) => row.map((_, i) => {
-    const n = r * perRow + i;
-    const cx = 450 + (i - (row.length - 1) / 2) * cell;
-    const y = 72 + r * 112;
-    return fade(0.4 + n * 0.07, `<svg x="${cx - size / 2}" y="${y}" width="${size}" height="${size}" viewBox="${n * 56.25} 0 48 48"><use href="#strip"/></svg>
-      <text x="${cx}" y="${y + size + 24}" text-anchor="middle" class="b" style="font-size:17px;font-weight:600">${esc(names[n])}</text>`);
-  }).join("")).join("");
-  const h = 72 + rows.length * 112 + 12;
+  const body = me.icons.map((_, i) => {
+    const x = 30 + (i % 4) * 214;
+    const y = 68 + Math.floor(i / 4) * 100;
+    return fade(0.4 + i * 0.08, `<rect x="${x}" y="${y}" width="198" height="86" rx="16" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".7"/>
+      <svg x="${x + 14}" y="${y + 15}" width="56" height="56" viewBox="${i * 56.25} 0 48 48"><use href="#strip"/></svg>
+      <text x="${x + 82}" y="${y + 50}" class="b" style="font-size:18px;font-weight:700">${esc(names[i])}</text>`);
+  }).join("");
+  const h = 74 + Math.ceil(me.icons.length / 4) * 100;
   out.icons = svg(900, h, `${panel(6, 6, 888, h - 12)}
-    <text x="30" y="46" class="h">Languages and tools</text>${body}`,
-    "Languages and tools: " + names.join(", "),
+    <text x="30" y="46" class="h">Languages</text>${body}`,
+    "Languages: " + names.join(", "),
     `<defs><image id="strip" width="${natural}" height="48" href="data:image/svg+xml;base64,${strip}"/></defs>`);
 }
 
@@ -521,10 +536,10 @@ const badge = (href, label, message, color, logo) =>
 writeFileSync("README.md", [
   "<!-- This file is rebuilt automatically. Edit profile.json instead. -->\n",
   block("  " + pic("hero", `${me.name}: ${me.role}`)),
-  block("  " + pic("about", "About me: " + me.about.map((point) => point.join(": ")).join("; "))),
+  block("  " + pic("about", "About me: " + me.about.map((point) => point[1].replaceAll("**", "")).join(". "))),
   block("  " + pic("learning", "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "))),
   block("  " + pic("stack", "AI tools: " + me.tools.join(", "))),
-  block("  " + pic("icons", "Languages and tools: " + me.icons.map((i) => i[1]).join(", "))),
+  block("  " + pic("icons", "Languages: " + me.icons.map((i) => i[1]).join(", "))),
   block(me.projects.map((p) => {
     const image = pic(`project-${slug(p.title)}`, `${p.title}: ${p.lines.join(" ")}`, "49%");
     return p.link ? `  <a href="${attr(p.link)}">${image}</a>` : "  " + image;
