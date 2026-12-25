@@ -201,7 +201,7 @@ const out = {};
   </defs>`);
 }
 
-// ---- 2. about, with typing hands and code appearing --------------------------
+// ---- 2. about, with code appearing beside the laptop --------------------------
 {
   // Wraps each paragraph so you can write freely in profile.json.
   const wrap = (text, max = 76) => text.split(" ").reduce((lines, word) => {
@@ -219,10 +219,7 @@ const out = {};
   }).join("");
   const h = Math.max(290, y + 6);
 
-  // Copies of each hand are nudged up and down in turn, which reads as typing.
   const href = png("laptop");
-  const hand = (name, shape, delay) => `<clipPath id="${name}"><path d="${shape}"/></clipPath>
-    <g class="tap" style="animation-delay:${delay}s"><g clip-path="url(#${name})"><image width="200" height="200" href="${href}"/></g></g>`;
   const codeLines = [[0, 34, PINK], [8, 46, LILAC], [8, 28, "#ffc3e2"], [16, 36, LILAC], [0, 20, PINK]].map(([dx, w, color], i) =>
     `<rect class="type" x="${822 + dx}" y="${44 + i * 10}" width="${w}" height="4" rx="2" fill="${color}" style="animation-delay:${i * 0.45}s"/>`).join("");
   const symbols = [["&lt;/&gt;", 842, 0], ["{ }", 868, 1.1], [";", 826, 2.2]].map(([t, x, delay]) =>
@@ -231,17 +228,16 @@ const out = {};
   out.about = svg(900, h, `${panel(6, 6, 620, h - 20)}
     <text x="30" y="48" class="h">About me</text>
     ${items}
-    <g transform="translate(636 ${h - 272}) scale(1.3)"><image width="200" height="200" href="${href}"/>
-      ${hand("left-hand", "M78 154H100L104 176H80Z", 0)}${hand("right-hand", "M100 156L116 160L111 176H104Z", 0.17)}</g>
+    <g transform="translate(636 ${h - 272}) scale(1.3)"><g class="coding"><image width="200" height="200" href="${href}"/></g></g>
     <rect x="812" y="26" width="82" height="76" rx="9" fill="#1d1233" stroke="url(#line)" stroke-width="1.5"/>
     <circle cx="822" cy="35" r="2.5" fill="${PINK}"/><circle cx="830" cy="35" r="2.5" fill="${LILAC}"/>
     ${codeLines}<rect class="cursor" x="846" y="83" width="5" height="9" fill="#fff"/>
     ${symbols}`, "About me", `<style>
-    .tap { animation: tap .34s steps(2, jump-none) infinite; }
+    .coding { animation: coding 2.8s ease-in-out infinite; }
     .type { transform-box: fill-box; transform-origin: left; animation: type 3.2s steps(9) infinite; }
     .rise { opacity: 0; animation: rise 3.3s ease-out infinite; }
     .cursor { animation: blink .9s steps(1) infinite; }
-    @keyframes tap { 50% { transform: translate(.6px, -2.6px); } }
+    @keyframes coding { 50% { transform: translateY(-2.5px); } }
     @keyframes type { 0% { transform: scaleX(0); } 45%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
     @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-62px); } }
     @keyframes blink { 50% { opacity: 0; } }
