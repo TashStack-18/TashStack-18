@@ -2,6 +2,7 @@
 //   In GitHub Actions: reads live stats using GITHUB_TOKEN.
 //   On your computer:  node scripts/preview-stats.mjs && node scripts/build.mjs --stats stats.json
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 // Your text, projects and hackathons live in profile.json. Edit that file, not this one.
 const me = JSON.parse(readFileSync("profile.json", "utf8"));
@@ -201,7 +202,16 @@ const out = {};
   </defs>`);
 }
 
-// ---- 2. about, with code appearing beside the laptop --------------------------
+// A round framed portrait with a slowly turning ring.
+const portrait = (cx, cy, r) => `<clipPath id="portrait"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#face)"/>
+    <g clip-path="url(#portrait)"><image x="${cx - r * 1.13}" y="${cy - r * 1.04}" width="${r * 2.26}" height="${r * 2.26}" href="${png("main")}"/></g>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#line)" stroke-width="3"/>
+    <circle cx="${cx}" cy="${cy}" r="${r + 8}" pathLength="100" fill="none" stroke="url(#line)" stroke-width="1.5" style="stroke-dasharray:22 78;animation:orbit 7s linear infinite"/>`;
+const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } }</style>
+    <defs><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4d0ff"/><stop offset="1" stop-color="#ff9fd0"/></linearGradient></defs>`;
+
+// ---- 2. about, with the framed portrait --------------------------
 {
   // Wraps each paragraph so you can write freely in profile.json.
   const wrap = (text, max = 76) => text.split(" ").reduce((lines, word) => {
@@ -219,31 +229,11 @@ const out = {};
   }).join("");
   const h = Math.max(290, y + 6);
 
-  const href = png("laptop");
-  const codeLines = [[0, 34, PINK], [8, 46, LILAC], [8, 28, "#ffc3e2"], [16, 36, LILAC], [0, 20, PINK]].map(([dx, w, color], i) =>
-    `<rect class="type" x="${822 + dx}" y="${44 + i * 10}" width="${w}" height="4" rx="2" fill="${color}" style="animation-delay:${i * 0.45}s"/>`).join("");
-  const symbols = [["&lt;/&gt;", 842, 0], ["{ }", 868, 1.1], [";", 826, 2.2]].map(([t, x, delay]) =>
-    `<text class="rise" x="${x}" y="182" style="animation-delay:${delay}s;fill:${PINK};font-size:15px;font-weight:700">${t}</text>`).join("");
-
   out.about = svg(900, h, `${panel(6, 6, 620, h - 20)}
     <text x="30" y="48" class="h">About me</text>
     ${items}
-    <g transform="translate(636 ${h - 272}) scale(1.3)"><g class="coding"><image width="200" height="200" href="${href}"/></g></g>
-    <rect x="812" y="26" width="82" height="76" rx="9" fill="#1d1233" stroke="url(#line)" stroke-width="1.5"/>
-    <circle cx="822" cy="35" r="2.5" fill="${PINK}"/><circle cx="830" cy="35" r="2.5" fill="${LILAC}"/>
-    ${codeLines}<rect class="cursor" x="846" y="83" width="5" height="9" fill="#fff"/>
-    ${symbols}`, "About me", `<style>
-    .coding { animation: coding 2.8s ease-in-out infinite; }
-    .type { transform-box: fill-box; transform-origin: left; animation: type 3.2s steps(9) infinite; }
-    .rise { opacity: 0; animation: rise 3.3s ease-out infinite; }
-    .cursor { animation: blink .9s steps(1) infinite; }
-    @keyframes coding { 50% { transform: translateY(-2.5px); } }
-    @keyframes type { 0% { transform: scaleX(0); } 45%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
-    @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-62px); } }
-    @keyframes blink { 50% { opacity: 0; } }
-  </style>`);
+    ${portrait(765, h / 2, 112)}`, "About me", portraitDefs);
 }
-
 // ---- 2b. currently learning -------------------------------------------------
 {
   const rows = Math.max(...me.learning.map((c) => c.items.length));
@@ -258,29 +248,42 @@ const out = {};
     "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "));
 }
 
-// ---- 3. AI tools, with a framed portrait ------------------------------------
+// ---- 3. AI tools, with code appearing beside the laptop ------------------------------------
 {
   let x = 30;
   let y = 76;
   const pills = me.tools.map((item, i) => {
     const w = Math.round(item.length * 8 + 34);
-    if (x + w > 650) { x = 30; y += 46; }
+    if (x + w > 620) { x = 30; y += 46; }
     const pill = fade(0.4 + i * 0.09, `<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" fill="url(#wash)" fill-opacity=".14" stroke="url(#line)"/>
       <text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" class="b">${esc(item)}</text>`);
     x += w + 12;
     return pill;
   }).join("");
-  const h = Math.max(y + 68, 240);
-  const cx = 778;
-  const cy = h / 2;
+  const h = Math.max(y + 68, 280);
+
+  const href = png("laptop");
+  const codeLines = [[0, 34, PINK], [8, 46, LILAC], [8, 28, "#ffc3e2"], [16, 36, LILAC], [0, 20, PINK]].map(([dx, w, color], i) =>
+    `<rect class="type" x="${822 + dx}" y="${44 + i * 10}" width="${w}" height="4" rx="2" fill="${color}" style="animation-delay:${i * 0.45}s"/>`).join("");
+  const symbols = [["&lt;/&gt;", 842, 0], ["{ }", 868, 1.1], [";", 826, 2.2]].map(([t, x, delay]) =>
+    `<text class="rise" x="${x}" y="182" style="animation-delay:${delay}s;fill:${PINK};font-size:15px;font-weight:700">${t}</text>`).join("");
+
   out.stack = svg(900, h, `${panel(6, 6, 888, h - 12)}<text x="30" y="48" class="h">AI tools</text>${pills}
-    <clipPath id="portrait"><circle cx="${cx}" cy="${cy}" r="94"/></clipPath>
-    <circle cx="${cx}" cy="${cy}" r="94" fill="url(#face)"/>
-    <g clip-path="url(#portrait)"><image x="${cx - 106}" y="${cy - 98}" width="212" height="212" href="${png("main")}"/></g>
-    <circle cx="${cx}" cy="${cy}" r="94" fill="none" stroke="url(#line)" stroke-width="3"/>
-    <circle cx="${cx}" cy="${cy}" r="102" pathLength="100" fill="none" stroke="url(#line)" stroke-width="1.5" style="stroke-dasharray:22 78;animation:orbit 7s linear infinite"/>`,
-    "AI tools: " + me.tools.join(", "), `<style>@keyframes orbit { to { stroke-dashoffset: -100; } }</style>
-    <defs><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4d0ff"/><stop offset="1" stop-color="#ff9fd0"/></linearGradient></defs>`);
+    <g transform="translate(626 ${h - 247}) scale(1.2)"><g class="coding"><image width="200" height="200" href="${href}"/></g></g>
+    <g transform="translate(-16 -4)">
+    <rect x="812" y="26" width="82" height="76" rx="9" fill="#1d1233" stroke="url(#line)" stroke-width="1.5"/>
+    <circle cx="822" cy="35" r="2.5" fill="${PINK}"/><circle cx="830" cy="35" r="2.5" fill="${LILAC}"/>
+    ${codeLines}<rect class="cursor" x="846" y="83" width="5" height="9" fill="#fff"/>
+    ${symbols}</g>`, "AI tools: " + me.tools.join(", "), `<style>
+    .coding { animation: coding 2.8s ease-in-out infinite; }
+    .type { transform-box: fill-box; transform-origin: left; animation: type 3.2s steps(9) infinite; }
+    .rise { opacity: 0; animation: rise 3.3s ease-out infinite; }
+    .cursor { animation: blink .9s steps(1) infinite; }
+    @keyframes coding { 50% { transform: translateY(-2.5px); } }
+    @keyframes type { 0% { transform: scaleX(0); } 45%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+    @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-62px); } }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>`);
 }
 
 // ---- 3b. languages and tools, as icons in a card ----------------------------
@@ -515,7 +518,9 @@ console.log(`${Object.keys(out).length} pictures written; ${total} contributions
 
 const attr = (t) => esc(t).replace(/"/g, "&quot;");
 const block = (inner) => `<p align="center">\n${inner}\n</p>\n`;
-const pic = (file, alt, width = "100%") => `<img src="./assets/generated/${file}.svg" width="${width}" alt="${attr(alt)}">`;
+// The ?v= part changes whenever a picture changes, so browsers never show an old cached copy.
+const version = (file) => createHash("sha1").update(out[file]).digest("hex").slice(0, 8);
+const pic = (file, alt, width = "100%") => `<img src="./assets/generated/${file}.svg?v=${version(file)}" width="${width}" alt="${attr(alt)}">`;
 const badge = (href, label, message, color, logo) =>
   `  <a href="${attr(href)}"><img src="https://img.shields.io/badge/${label}-${encodeURIComponent(message.replace(/-/g, "--").replace(/_/g, "__"))}-${color}?style=for-the-badge&logo=${logo}&logoColor=white&labelColor=3B1D63" alt="${label}"></a>`;
 writeFileSync("README.md", [
