@@ -447,12 +447,52 @@ me.projects.forEach((p, i) => {
   const count = new Map(days.map(([, n], i) => [i + offset, n]));
   const W = X0 * 2 + weeks * P - 2;
 
-  // Lines copied from your reference. flat: [row line, from col, to col]  upright: [col line, from row, to row]
-  const walls = [[1,8,12],[1,21,24],[1,29,32],[1,41,45],[2,0,2],[2,6,10],[2,13,19],[2,34,40],[2,43,47],[2,51,53],
-    [3,2,4],[3,18,19],[3,25,26],[3,27,28],[3,34,35],[3,49,51],[4,8,12],[4,19,21],[4,25,28],[4,32,34],[4,41,45],
-    [5,0,2],[5,4,5],[5,13,19],[5,20,22],[5,31,33],[5,34,40],[5,48,49],[5,51,53],[6,1,3],[6,5,7],[6,46,48],[6,50,52]];
-  const posts = [[4,1,5],[3,4,5],[6,2,5],[8,4,6],[12,1,2],[12,3,4],[16,2,3],[16,4,5],[19,3,4],[21,1,4],[20,5,6],[22,5,6],
-    [25,2,4],[28,2,4],[31,5,6],[33,5,6],[32,1,4],[34,3,4],[37,2,3],[37,4,5],[41,1,2],[41,3,4],[45,4,6],[47,2,5],[49,1,5],[50,4,5]];
+  // The grid lines spell CODE GIRLIE. Each letter is [width, strokes]; a stroke is a run of
+  // [column, row] corners in squares (a third number sets how round that corner is).
+  // "door" is one square-long piece of a closed letter she may step over to reach the squares inside.
+  const letters = {
+    C: [4, [[[4, 1], [0, 1, 1.4], [0, 6, 1.4], [4, 6]]]],
+    O: [4, [[[2, 1], [4, 1, 1.4], [4, 6, 1.4], [0, 6, 1.4], [0, 1, 1.4], [2, 1]]], [6, 1]],
+    D: [4, [[[0, 1, 0], [4, 1, 2], [4, 6, 2], [0, 6, 0], [0, 1, 0]]], [6, 1]],
+    E: [3, [[[3, 1], [0, 1], [0, 6], [3, 6]], [[0, 3], [2, 3]]]],
+    G: [4, [[[4, 1], [0, 1, 1.4], [0, 6, 1.4], [4, 6], [4, 4], [2, 4]]]],
+    I: [2, [[[0, 1], [2, 1]], [[1, 1], [1, 6]], [[0, 6], [2, 6]]]],
+    R: [4, [[[0, 6], [0, 1, 0], [4, 1, 1.4], [4, 4, 1.4], [0, 4]], [[2, 4], [4, 6]]], [4, 1]],
+    L: [3, [[[0, 1], [0, 6], [3, 6]]]],
+  };
+  const words = ["CODE", "GIRLIE"];
+  const span = (word) => [...word].reduce((sum, ch) => sum + letters[ch][0], 0) + word.length - 1;
+  const walls = [];
+  const posts = [];
+  let lettering = "";
+  const px = ([x, y]) => `${(X0 + x * P - 1).toFixed(1)} ${(Y0 + y * P - 1).toFixed(1)}`;
+  const toward = (from, to, d) => {
+    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    const t = Math.min(d, length / 2) / length;
+    return [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t];
+  };
+  let col = Math.floor((weeks - span(words[0]) - span(words[1]) - 3) / 2);
+  for (const word of words) {
+    for (const ch of word) {
+      const [width, strokes, door] = letters[ch];
+      for (const stroke of strokes) {
+        const points = stroke.map(([x, y, r]) => [col + x, y, r ?? 0.5]);
+        lettering += "M" + px(points[0]);
+        for (let i = 1; i < points.length; i++) {
+          const [p, q, next] = [points[i - 1], points[i], points[i + 1]];
+          lettering += next ? `L${px(toward(q, p, q[2]))}Q${px(q)} ${px(toward(q, next, q[2]))}` : "L" + px(q);
+          // the squares this piece of line separates
+          if (p[1] === q[1]) {
+            for (let x = Math.min(p[0], q[0]); x < Math.max(p[0], q[0]); x++) {
+              if (!door || q[1] !== door[0] || x !== col + door[1]) walls.push([q[1], x, x + 1]);
+            }
+          } else if (p[0] === q[0]) posts.push([q[0], Math.min(p[1], q[1]), Math.max(p[1], q[1])]);
+        }
+      }
+      col += width + 1;
+    }
+    col += 2; // the space between the two words
+  }
   const blocked = (a, b) => (a[0] === b[0]
     ? walls.some(([r, from, to]) => r === Math.max(a[1], b[1]) && a[0] >= from && a[0] < to)
     : posts.some(([col, from, to]) => col === Math.max(a[0], b[0]) && a[1] >= from && a[1] < to));
@@ -471,6 +511,10 @@ me.projects.forEach((p, i) => {
     }
     return [];
   };
+
+  for (let i = 0; i < weeks * 7; i++) {
+    if (i !== 3 && !walk([0, 3], i).length) throw new Error(`grid square ${i} is walled off`);
+  }
 
   // She sweeps left to right over your contributions, then walks back.
   const snake = (i) => (Math.floor(i / 7) % 2 ? 6 - (i % 7) : i % 7);
@@ -499,9 +543,6 @@ me.projects.forEach((p, i) => {
     const t = Math.min(0.999, eatenAt.get(i) / last).toFixed(5);
     cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="${fill}"><animate attributeName="opacity" dur="${DUR}s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;${t}"/></rect>`;
   }
-
-  const lines = walls.map(([r, a, b]) => `M${X0 + a * P - 1} ${Y0 + r * P - 1}H${X0 + b * P - 1}`).join("") +
-    posts.map(([col, a, b]) => `M${X0 + col * P - 1} ${Y0 + a * P - 1}V${Y0 + b * P - 1}`).join("");
 
   let months = "";
   let seenMonth = -1;
@@ -540,7 +581,7 @@ me.projects.forEach((p, i) => {
     <text x="${X0}" y="24" class="h" style="font-size:21px">✦ ${total} contributions in the last year</text>
     <text x="${W - X0}" y="23" text-anchor="end" class="s">${plural(activeDays, "active day")} · best streak ${plural(best, "day")} · busiest day ${peak}</text>
     ${months}${cells}
-    <path d="${lines}" fill="none" stroke="url(#wall)" stroke-width="1.8" stroke-linecap="square"/>
+    <path d="${lettering}" fill="none" stroke="url(#wall)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <g><animateTransform attributeName="transform" type="translate" dur="${DUR}s" repeatCount="indefinite" values="${points}"/>
       <g>${turn}<g transform="scale(.105) translate(-130 -107)"><image width="261" height="214" href="${head}" mask="url(#bite)"/></g></g></g>`,
     `${total} contributions in the last year`, `<defs>${chomp}<linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">
