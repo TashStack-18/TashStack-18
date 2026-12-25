@@ -98,16 +98,6 @@
       "type": "Team"
     },
     {
-      "title": "SignForge",
-      "lines": [
-        "Builds training data for low-resource",
-        "sign languages, right in the browser."
-      ],
-      "tag": "Python · AI",
-      "link": "https://github.com/TashStack-18/signforge",
-      "type": "Team"
-    },
-    {
       "title": "mindtrack",
       "tag": "Python · Flask",
       "link": "https://github.com/TashStack-18/mindtrack",
@@ -145,26 +135,6 @@
         "Adaptive learning platform that personalises",
         "learning for students."
       ],
-      "type": "Personal"
-    },
-    {
-      "title": "BooMode",
-      "lines": [
-        "A Halloween decoration extension for",
-        "Chrome, made for a Turing Club audition."
-      ],
-      "tag": "JavaScript · Chrome extension",
-      "link": "https://github.com/TashStack-18/BooMode",
-      "type": "Personal"
-    },
-    {
-      "title": "OS Lab",
-      "lines": [
-        "My Semester 3 Operating Systems lab",
-        "work at Jain University."
-      ],
-      "tag": "Operating systems · Coursework",
-      "link": "https://github.com/TashStack-18/Operating-Systems-Sem-3",
       "type": "Personal"
     }
   ],
