@@ -363,8 +363,9 @@ const hackathonRows = [];
       <path d="M${x + 18} 146H${x + wide - 18}" stroke="url(#wash)" stroke-opacity=".6"/>
       <text x="${x + 18}" y="180" class="b" style="font-size:17px;font-weight:800">${esc(item.name)}</text>
       <text x="${x + 18}" y="208" class="cp" style="font-size:14px">${esc(tag(item))}</text>
-      ${item.mine ? `<text x="${x + 18}" y="236" class="s" style="font-weight:800">My part</text>` : ""}
-      ${wrap(item.mine, 46).map((line, n) => `<text x="${x + 18}" y="${254 + n * 16}" class="s">${esc(line)}</text>`).join("")}
+      ${item.mine ? `<rect x="${x + 12}" y="220" width="${wide - 24}" height="60" rx="12" fill="#000" fill-opacity=".24" stroke="url(#wash)" stroke-opacity=".55"/>
+      <text x="${x + 24}" y="237" class="cp" style="font-size:10px;letter-spacing:1.6px">MY ROLE</text>` : ""}
+      ${wrap(item.mine, 44).map((line, n) => `<text x="${x + 24}" y="${254 + n * 16}" class="b" style="font-size:12.5px">${esc(line)}</text>`).join("")}
       ${sparkle(x + wide - 22, 90, 8, i * 0.9)}`);
   });
   const small = others.map((item, i) => {
@@ -381,7 +382,8 @@ const hackathonRows = [];
       ${lines.map((line, n) => `<text x="${x + 18}" y="${y + 26 + n * 18}" class="b" style="font-weight:700">${esc(line)}</text>`).join("")}
       <text x="${x + 18}" y="${y + 68}" class="cp" style="font-size:12px">${esc(tag(item))}</text>
       <text x="${x + 18}" y="${y + 87}" class="s" style="font-size:12px">${esc(item.result)}</text>
-      ${wrap(item.mine, 40).map((line, n) => `<text x="${x + 18}" y="${y + 112 + n * 16}" class="s" style="font-size:12px">${esc(line)}</text>`).join("")}`);
+      ${item.mine ? `<rect x="${x + 14}" y="${y + 96}" width="244" height="42" rx="10" fill="#000" fill-opacity=".24" stroke="url(#wash)" stroke-opacity=".45"/>` : ""}
+      ${wrap(item.mine, 39).map((line, n, all) => `<text x="${x + 24}" y="${y + (all.length > 1 ? 113 : 121) + n * 16}" class="b" style="font-size:11.5px">${esc(line)}</text>`).join("")}`);
   });
   const rowCount = Math.ceil(others.length / 3);
   const h = 320 + rowCount * 160 - 4;
