@@ -262,15 +262,40 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
     `<style>.w { fill: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; } @media (prefers-color-scheme: light) { .w { fill: #2b1a47; } }</style>`);
 }
 
-// ---- 3. AI tools, with code appearing beside the laptop ------------------------------------
+// ---- 3. tech stack: one card, a row for each kind, with the coding avatar -------------
+// Edit "stack" in profile.json. Names that also appear in "icons" get their logo.
 {
-  const pills = me.tools.map((item, i) => {
-    const x = 30 + (i % 4) * 151;
-    const y = 84 + Math.floor(i / 4) * 52;
-    return fade(0.4 + i * 0.09, `<rect x="${x}" y="${y}" width="139" height="38" rx="19" fill="url(#wash)" fill-opacity=".14" stroke="url(#line)"/>
-      <text x="${x + 69.5}" y="${y + 24}" text-anchor="middle" class="b" style="font-weight:600;font-size:13px">${esc(item)}</text>`);
-  }).join("");
-  const h = Math.max(214, 90 + Math.ceil(me.tools.length / 4) * 62);
+  const url = `https://skillicons.dev/icons?i=${me.icons.map(([key]) => key).join(",")}&theme=dark`;
+  // Use the fresh icon strip when online, otherwise the copy saved last time.
+  try {
+    const res = await fetch(url);
+    if (res.ok) writeFileSync("assets/raw/icons.svg", await res.text());
+  } catch {}
+  const strip = readFileSync("assets/raw/icons.svg").toString("base64");
+  // The strip holds every icon side by side, 56.25 apart and 48 wide.
+  const natural = (me.icons.length * 300 - 44) * 0.1875;
+  const logo = new Map(me.icons.map(([, name], i) => [name, i]));
+
+  let y = 66;
+  let chips = "";
+  me.stack.forEach(([kind, items], row) => {
+    const top = y;
+    let x = 170;
+    const body = items.map((item) => {
+      const icon = logo.get(item);
+      const width = Math.round(item.length * 7.3 + 24 + (icon === undefined ? 0 : 22));
+      if (x + width > 660) { x = 170; y += 34; }
+      const chip = `<rect x="${x}" y="${y}" width="${width}" height="28" rx="9" fill="url(#wash)" fill-opacity=".10" stroke="url(#line)" stroke-opacity=".55"/>` +
+        (icon === undefined ? "" : `<svg x="${x + 8}" y="${y + 5}" width="18" height="18" viewBox="${icon * 56.25} 0 48 48"><use href="#strip"/></svg>`) +
+        `<text x="${x + width / 2 + (icon === undefined ? 0 : 11)}" y="${y + 19}" text-anchor="middle" class="b" style="font-size:13px;font-weight:600">${esc(item)}</text>`;
+      x += width + 7;
+      return chip;
+    }).join("");
+    y += 42;
+    chips += fade(0.4 + row * 0.15, `<rect x="30" y="${top}" width="126" height="28" rx="9" fill="url(#wash)" fill-opacity=".26" stroke="url(#line)" stroke-width="2"/>
+      <text x="93" y="${top + 19}" text-anchor="middle" class="w">${esc(kind.toUpperCase())}</text>${body}`);
+  });
+  const h = y + 6;
 
   const href = png("laptop");
   const codeLines = [[0, 34, PINK], [8, 46, LILAC], [8, 28, "#ffc3e2"], [16, 36, LILAC], [0, 20, PINK]].map(([dx, w, color], i) =>
@@ -278,13 +303,15 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
   const symbols = [["&lt;/&gt;", 842, 0], ["{ }", 868, 1.1], [";", 826, 2.2]].map(([t, x, delay]) =>
     `<text class="rise" x="${x}" y="182" style="animation-delay:${delay}s;fill:${PINK};font-size:15px;font-weight:700">${t}</text>`).join("");
 
-  out.stack = svg(900, h, `${panel(6, 6, 888, h - 12)}<text x="30" y="48" class="h">AI tools</text>${pills}
-    <g transform="translate(648 ${h - 208}) scale(1.01)"><g class="coding"><image width="200" height="200" href="${href}"/></g></g>
+  out.stack = svg(900, h, `${panel(6, 6, 888, h - 12)}<text x="30" y="46" class="h">Tech stack</text>${chips}
+    <g transform="translate(668 ${h - 208}) scale(1.01)"><g class="coding"><image width="200" height="200" href="${href}"/></g></g>
     <g transform="translate(-6 -4)">
     <rect x="812" y="26" width="82" height="76" rx="9" fill="#1d1233" stroke="url(#line)" stroke-width="1.5"/>
     <circle cx="822" cy="35" r="2.5" fill="${PINK}"/><circle cx="830" cy="35" r="2.5" fill="${LILAC}"/>
     ${codeLines}<rect class="cursor" x="846" y="83" width="5" height="9" fill="#fff"/>
-    ${symbols}</g>`, "AI tools: " + me.tools.join(", "), `<style>
+    ${symbols}</g>`, "Tech stack: " + me.stack.map(([kind, items]) => `${kind}: ${items.join(", ")}`).join(". "), `<style>
+    .w { fill: #fff; font-weight: 800; font-size: 11px; letter-spacing: 1px; }
+    @media (prefers-color-scheme: light) { .w { fill: #2b1a47; } }
     .coding { animation: coding 2.8s ease-in-out infinite; }
     .type { transform-box: fill-box; transform-origin: left; animation: type 3.2s steps(9) infinite; }
     .rise { opacity: 0; animation: rise 3.3s ease-out infinite; }
@@ -293,33 +320,7 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
     @keyframes type { 0% { transform: scaleX(0); } 45%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
     @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-62px); } }
     @keyframes blink { 50% { opacity: 0; } }
-  </style>`);
-}
-
-// ---- 3b. languages and tools, as icons in a card ----------------------------
-{
-  const names = me.icons.map(([, name]) => name);
-  const url = `https://skillicons.dev/icons?i=${me.icons.map(([key]) => key).join(",")}&theme=dark`;
-  // Use the fresh icon strip when online, otherwise the copy saved last time.
-  try {
-    const res = await fetch(url);
-    if (res.ok) writeFileSync("assets/raw/icons.svg", await res.text());
-  } catch {}
-  const strip = readFileSync("assets/raw/icons.svg").toString("base64");
-  // The strip holds every icon side by side, 56.25 apart and 48 wide; each row shows a slice of it.
-  const natural = (me.icons.length * 300 - 44) * 0.1875;
-  const body = me.icons.map((_, i) => {
-    const x = 30 + (i % 4) * 214;
-    const y = 66 + Math.floor(i / 4) * 60;
-    return fade(0.4 + i * 0.08, `<rect x="${x}" y="${y}" width="198" height="48" rx="14" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".7"/>
-      <svg x="${x + 12}" y="${y + 8}" width="32" height="32" viewBox="${i * 56.25} 0 48 48"><use href="#strip"/></svg>
-      <text x="${x + 56}" y="${y + 30}" class="b" style="font-size:16px;font-weight:700">${esc(names[i])}</text>`);
-  }).join("");
-  const h = 72 + Math.ceil(me.icons.length / 4) * 60;
-  out.icons = svg(900, h, `${panel(6, 6, 888, h - 12)}
-    <text x="30" y="46" class="h">Languages</text>${body}`,
-    "Languages: " + names.join(", "),
-    `<defs><image id="strip" width="${natural}" height="48" href="data:image/svg+xml;base64,${strip}"/></defs>`);
+  </style><defs><image id="strip" width="${natural}" height="48" href="data:image/svg+xml;base64,${strip}"/></defs>`);
 }
 
 // ---- 4. projects ------------------------------------------------------------
@@ -447,52 +448,12 @@ me.projects.forEach((p, i) => {
   const count = new Map(days.map(([, n], i) => [i + offset, n]));
   const W = X0 * 2 + weeks * P - 2;
 
-  // The grid lines spell CODE GIRLIE. Each letter is [width, strokes]; a stroke is a run of
-  // [column, row] corners in squares (a third number sets how round that corner is).
-  // "door" is one square-long piece of a closed letter she may step over to reach the squares inside.
-  const letters = {
-    C: [4, [[[4, 1], [0, 1, 1.4], [0, 6, 1.4], [4, 6]]]],
-    O: [4, [[[2, 1], [4, 1, 1.4], [4, 6, 1.4], [0, 6, 1.4], [0, 1, 1.4], [2, 1]]], [6, 1]],
-    D: [4, [[[0, 1, 0], [4, 1, 2], [4, 6, 2], [0, 6, 0], [0, 1, 0]]], [6, 1]],
-    E: [3, [[[3, 1], [0, 1], [0, 6], [3, 6]], [[0, 3], [2, 3]]]],
-    G: [4, [[[4, 1], [0, 1, 1.4], [0, 6, 1.4], [4, 6], [4, 4], [2, 4]]]],
-    I: [2, [[[0, 1], [2, 1]], [[1, 1], [1, 6]], [[0, 6], [2, 6]]]],
-    R: [4, [[[0, 6], [0, 1, 0], [4, 1, 1.4], [4, 4, 1.4], [0, 4]], [[2, 4], [4, 6]]], [4, 1]],
-    L: [3, [[[0, 1], [0, 6], [3, 6]]]],
-  };
-  const words = ["CODE", "GIRLIE"];
-  const span = (word) => [...word].reduce((sum, ch) => sum + letters[ch][0], 0) + word.length - 1;
-  const walls = [];
-  const posts = [];
-  let lettering = "";
-  const px = ([x, y]) => `${(X0 + x * P - 1).toFixed(1)} ${(Y0 + y * P - 1).toFixed(1)}`;
-  const toward = (from, to, d) => {
-    const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    const t = Math.min(d, length / 2) / length;
-    return [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t];
-  };
-  let col = Math.floor((weeks - span(words[0]) - span(words[1]) - 3) / 2);
-  for (const word of words) {
-    for (const ch of word) {
-      const [width, strokes, door] = letters[ch];
-      for (const stroke of strokes) {
-        const points = stroke.map(([x, y, r]) => [col + x, y, r ?? 0.5]);
-        lettering += "M" + px(points[0]);
-        for (let i = 1; i < points.length; i++) {
-          const [p, q, next] = [points[i - 1], points[i], points[i + 1]];
-          lettering += next ? `L${px(toward(q, p, q[2]))}Q${px(q)} ${px(toward(q, next, q[2]))}` : "L" + px(q);
-          // the squares this piece of line separates
-          if (p[1] === q[1]) {
-            for (let x = Math.min(p[0], q[0]); x < Math.max(p[0], q[0]); x++) {
-              if (!door || q[1] !== door[0] || x !== col + door[1]) walls.push([q[1], x, x + 1]);
-            }
-          } else if (p[0] === q[0]) posts.push([q[0], Math.min(p[1], q[1]), Math.max(p[1], q[1])]);
-        }
-      }
-      col += width + 1;
-    }
-    col += 2; // the space between the two words
-  }
+  // Lines copied from your reference. flat: [row line, from col, to col]  upright: [col line, from row, to row]
+  const walls = [[1,8,12],[1,21,24],[1,29,32],[1,41,45],[2,0,2],[2,6,10],[2,13,19],[2,34,40],[2,43,47],[2,51,53],
+    [3,2,4],[3,18,19],[3,25,26],[3,27,28],[3,34,35],[3,49,51],[4,8,12],[4,19,21],[4,25,28],[4,32,34],[4,41,45],
+    [5,0,2],[5,4,5],[5,13,19],[5,20,22],[5,31,33],[5,34,40],[5,48,49],[5,51,53],[6,1,3],[6,5,7],[6,46,48],[6,50,52]];
+  const posts = [[4,1,5],[3,4,5],[6,2,5],[8,4,6],[12,1,2],[12,3,4],[16,2,3],[16,4,5],[19,3,4],[21,1,4],[20,5,6],[22,5,6],
+    [25,2,4],[28,2,4],[31,5,6],[33,5,6],[32,1,4],[34,3,4],[37,2,3],[37,4,5],[41,1,2],[41,3,4],[45,4,6],[47,2,5],[49,1,5],[50,4,5]];
   const blocked = (a, b) => (a[0] === b[0]
     ? walls.some(([r, from, to]) => r === Math.max(a[1], b[1]) && a[0] >= from && a[0] < to)
     : posts.some(([col, from, to]) => col === Math.max(a[0], b[0]) && a[1] >= from && a[1] < to));
@@ -511,10 +472,6 @@ me.projects.forEach((p, i) => {
     }
     return [];
   };
-
-  for (let i = 0; i < weeks * 7; i++) {
-    if (i !== 3 && !walk([0, 3], i).length) throw new Error(`grid square ${i} is walled off`);
-  }
 
   // She sweeps left to right over your contributions, then walks back.
   const snake = (i) => (Math.floor(i / 7) % 2 ? 6 - (i % 7) : i % 7);
@@ -543,6 +500,9 @@ me.projects.forEach((p, i) => {
     const t = Math.min(0.999, eatenAt.get(i) / last).toFixed(5);
     cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="${fill}"><animate attributeName="opacity" dur="${DUR}s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;${t}"/></rect>`;
   }
+
+  const lines = walls.map(([r, a, b]) => `M${X0 + a * P - 1} ${Y0 + r * P - 1}H${X0 + b * P - 1}`).join("") +
+    posts.map(([col, a, b]) => `M${X0 + col * P - 1} ${Y0 + a * P - 1}V${Y0 + b * P - 1}`).join("");
 
   let months = "";
   let seenMonth = -1;
@@ -581,7 +541,7 @@ me.projects.forEach((p, i) => {
     <text x="${X0}" y="24" class="h" style="font-size:21px">✦ ${total} contributions in the last year</text>
     <text x="${W - X0}" y="23" text-anchor="end" class="s">${plural(activeDays, "active day")} · best streak ${plural(best, "day")} · busiest day ${peak}</text>
     ${months}${cells}
-    <path d="${lettering}" fill="none" stroke="url(#wall)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${lines}" fill="none" stroke="url(#wall)" stroke-width="1.8" stroke-linecap="square"/>
     <g><animateTransform attributeName="transform" type="translate" dur="${DUR}s" repeatCount="indefinite" values="${points}"/>
       <g>${turn}<g transform="scale(.105) translate(-130 -107)"><image width="261" height="214" href="${head}" mask="url(#bite)"/></g></g></g>`,
     `${total} contributions in the last year`, `<defs>${chomp}<linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">
@@ -612,8 +572,7 @@ writeFileSync("README.md", [
   block("  " + pic("hero", `${me.name}: ${me.role}`)),
   block("  " + pic("about", "About me: " + me.about.map((point) => point[1].replaceAll("**", "")).join(". ") + ". " + me.line)),
   block("  " + pic("learning", "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "))),
-  block("  " + pic("stack", "AI tools: " + me.tools.join(", "))),
-  block("  " + pic("icons", "Languages: " + me.icons.map((i) => i[1]).join(", "))),
+  block("  " + pic("stack", "Tech stack: " + me.stack.map(([kind, items]) => `${kind}: ${items.join(", ")}`).join(". "))),
   block(me.projects.map((p) => {
     const image = pic(`project-${slug(p.title)}`, `${p.title}: ${p.lines.join(" ")}`, "49%");
     return p.link ? `  <a href="${attr(p.link)}">${image}</a>` : "  " + image;

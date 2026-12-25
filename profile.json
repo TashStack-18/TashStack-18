@@ -82,16 +82,6 @@
       "CSS"
     ]
   ],
-  "tools": [
-    "Gemini",
-    "Claude",
-    "Perplexity",
-    "Generative AI",
-    "Prompt Engineering",
-    "Google Colab",
-    "Canva",
-    "Antigravity IDE"
-  ],
   "projects": [
     {
       "title": "MICRO OS",
@@ -202,5 +192,64 @@
       ]
     }
   ],
-  "line": "Curious enough to start. Stubborn enough to finish."
+  "line": "Curious enough to start. Stubborn enough to finish.",
+  "stack": [
+    [
+      "Languages",
+      [
+        "Python",
+        "Java",
+        "C",
+        "TypeScript",
+        "JavaScript",
+        "Rust",
+        "HTML",
+        "CSS"
+      ]
+    ],
+    [
+      "AI / ML",
+      [
+        "Generative AI",
+        "LLMs",
+        "Agentic AI",
+        "Prompt Engineering"
+      ]
+    ],
+    [
+      "AI tools",
+      [
+        "Gemini",
+        "Claude",
+        "Perplexity",
+        "Antigravity IDE"
+      ]
+    ],
+    [
+      "Web",
+      [
+        "Next.js",
+        "NestJS",
+        "Flask"
+      ]
+    ],
+    [
+      "Cloud & data",
+      [
+        "Firebase",
+        "Firestore",
+        "Google Cloud"
+      ]
+    ],
+    [
+      "Tools",
+      [
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Google Colab",
+        "Canva"
+      ]
+    ]
+  ]
 }
