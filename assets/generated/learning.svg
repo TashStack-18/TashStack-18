@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-label="Currently learning: AI &amp; Machine Learning Fundamentals, Generative AI &amp; LLMs, Agentic AI, Full-Stack Development, Python / Java / C Fundamentals, AI-Assisted Development"><style>
+  text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #f4edff; }
+  .h { font-size: 24px; font-weight: 800; fill: url(#ink); }
+  .b { font-size: 14px; }
+  .s { font-size: 12px; fill: #c5b4e3; }
+  .k { font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #ff6fb5; }
+  .in { animation: in .7s ease both; }
+  .draw { stroke-dasharray: 100; animation: draw 1.6s ease both; }
+  .bob { animation: bob 3.6s ease-in-out infinite; }
+  .breathe { animation: breathe 3.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: translateY(4px); } }
+  .sway { animation: sway 2.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  .spark { animation: twinkle 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes draw { from { stroke-dashoffset: 100; } }
+  @keyframes bob { 50% { transform: translateY(-7px); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-color-scheme: light) {
+    text { fill: #2b1a47; } .s { fill: #6b5890; } .k { fill: #c2307c; }
+    .h { fill: url(#inkDark); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style><defs>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#b98cff"/><stop offset=".55" stop-color="#ff6fb5"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+  <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#d9c2ff"/><stop offset=".55" stop-color="#ff9fd0"/><stop offset="1" stop-color="#d9c2ff"/></linearGradient>
+  <linearGradient id="inkDark" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#d6338a"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#a970ff"/><stop offset=".55" stop-color="#ff5fae"/><stop offset="1" stop-color="#a970ff"/></linearGradient>
+</defs>
+  <rect x="6" y="6" width="888" height="226" rx="16" fill="url(#wash)" fill-opacity=".07"/>
+  <rect x="6" y="6" width="888" height="226" rx="16" pathLength="100" fill="none" stroke="url(#line)" stroke-width="2" class="draw" style="animation-delay:0s"/><text x="30" y="46" class="h">Currently learning</text><text x="234" y="84" text-anchor="middle" class="k">AI &amp; MACHINE LEARNING</text><g class="in" style="animation-delay:0.50s"><rect x="30" y="100" width="408" height="32" rx="10" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".55"/>
+        <text x="234" y="121" text-anchor="middle" class="b">AI &amp; Machine Learning Fundamentals</text></g><g class="in" style="animation-delay:0.68s"><rect x="30" y="140" width="408" height="32" rx="10" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".55"/>
+        <text x="234" y="161" text-anchor="middle" class="b">Generative AI &amp; LLMs</text></g><g class="in" style="animation-delay:0.86s"><rect x="30" y="180" width="408" height="32" rx="10" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".55"/>
+        <text x="234" y="201" text-anchor="middle" class="b">Agentic AI</text></g><text x="666" y="84" text-anchor="middle" class="k">DEVELOPMENT &amp; AI TOOLS</text><g class="in" style="animation-delay:0.68s"><rect x="462" y="100" width="408" height="32" rx="10" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".55"/>
+        <text x="666" y="121" text-anchor="middle" class="b">Full-Stack Development</text></g><g class="in" style="animation-delay:0.86s"><rect x="462" y="140" width="408" height="32" rx="10" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".55"/>
+        <text x="666" y="161" text-anchor="middle" class="b">Python / Java / C Fundamentals</text></g><g class="in" style="animation-delay:1.04s"><rect x="462" y="180" width="408" height="32" rx="10" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".55"/>
+        <text x="666" y="201" text-anchor="middle" class="b">AI-Assisted Development</text></g></svg>

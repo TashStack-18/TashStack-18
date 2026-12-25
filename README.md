@@ -1,263 +1,51 @@
-<!-- ================= HEADER ================= -->
+<!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/header.png" width="100%" alt="Tashvi Adhlakha GitHub Header">
+  <img src="./assets/generated/hero.svg" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
-
-<br>
-
-<!-- ================= ABOUT ME ================= -->
-
-## 👋 About Me
-
-<img align="right" src="./assets/avatar.png" width="190" alt="Tashvi Avatar">
-
-<br>
-
-I'm Tashvi Adhlakha, a second-year B.Tech CSE student specializing in **AI & ML**, with a strong interest in AI, software development, and creative problem-solving.
-
-I enjoy building projects, participating in hackathons, exploring emerging technologies, and turning ideas into practical solutions.
-
-I also enjoy **presentation design and visual communication**, creating clear and engaging presentations that communicate ideas effectively.
-
-**2nd-year B.Tech CSE (AI & ML) student @ Jain University**
-
-<br clear="right">
-
-<hr>
-
-<!-- ================= TECH STACK ================= -->
-
-## 🛠️ Tech Stack
-
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=python,java,c,git,github,vscode,nextjs,nestjs&theme=dark" />
-</p>
-
-
-**AI/ML:** Python · Java · C · Git · GitHub · VS Code · Next.js · NestJS · Gemini · Claude · Perplexity · Generative AI · RAG · Prompt Engineering · Google Colab · Canva · Antigravity IDE · Cursor
-
-<br>
-
-<hr>
-
-<!-- ================= PROJECTS ================= -->
-
-## 🛠️ Things I Built
-
-<table width="100%">
-<tr>
-<th width="25%" align="left">Project</th>
-<th width="50%" align="left">Description</th>
-<th width="25%" align="left">Tech / Focus</th>
-</tr>
-
-<tr>
-<td><strong>🧭 Dishaara</strong></td>
-<td>AI-powered tourism platform focused on safer, smarter and more personalized travel across India</td>
-<td>AI · Tourism · Safety · Maps · Hackathon</td>
-</tr>
-
-<tr>
-<td><strong>📚 Nexora</strong></td>
-<td>AI-powered adaptive learning platform designed to personalize learning for students</td>
-<td>AI · LLMs · Education · RAG</td>
-</tr>
-
-<tr>
-<td><strong>🤖 ChangeRehearsal</strong></td>
-<td>AI-assisted development project built to explore smarter software development workflows</td>
-<td>AI · IBM Bob · Hackathon</td>
-</tr>
-
-<tr>
-<td><strong>✨ Personal Gemini Journal</strong></td>
-<td>AI-powered personal journaling experience built as part of the APAC GDG Challenge</td>
-<td>Gemini · AI · GDG Challenge</td>
-</tr>
-
-</table>
-
-<br>
-
-<hr>
-
-<!-- ================= HACKATHONS ================= -->
-
-## 🏆 Hackathons & Experiences
-
-<table width="100%">
-<tr>
-<th width="30%" align="left">Hackathon / Experience</th>
-<th width="45%" align="left">What I Did</th>
-<th width="25%" align="left">Focus</th>
-</tr>
-
-<tr>
-<td><strong>🇮🇳 Smart India Hackathon</strong></td>
-<td>Worked on an AI-driven tourism solution addressing travel discovery, safety and accessibility</td>
-<td>AI · Tourism · Innovation</td>
-</tr>
-
-
-<tr>
-<td><strong>⚡ IBM Bob 2.0 Hackathon</strong></td>
-<td>Participated in a second IBM Bob innovation challenge and explored AI-powered development workflows</td>
-<td>AI · Innovation</td>
-</tr>
-
-<tr>
-<td><strong>💡 Vivekananda Innovation Hackathon 2026</strong></td>
-<td>Participated in an innovation-focused hackathon and worked on technology-driven problem solving</td>
-<td>Innovation · Technology</td>
-</tr>
-
-<tr>
-<td><strong>🌐 Build with APAC GDG Challenge</strong></td>
-<td>Built Personal Gemini Journal as part of the APAC GDG Challenge</td>
-<td>Gemini · Generative AI</td>
-</tr>
-
-</table>
-
-<br>
-
-<hr>
-
-<!-- ================= CURRENTLY LEARNING ================= -->
-
-## 📚 Currently Learning
-
-<table width="80%" align="center">
-<tr>
-
-<td width="50%" valign="top" align="center">
-
-<p><strong>AI & Machine Learning</strong></p>
-
-<table width="90%" align="center">
-<tr><td>AI Fundamentals</td></tr>
-<tr><td>Machine Learning Concepts</td></tr>
-<tr><td>Generative AI & LLMs</td></tr>
-<tr><td>RAG Models</td></tr>
-</table>
-
-</td>
-
-<td width="50%" valign="top" align="center">
-
-<p><strong>Development & AI Tools</strong></p>
-
-<table width="90%" align="center">
-<tr><td>Full-Stack Development</td></tr>
-<tr><td>Python / Java / C Fundamentals</td></tr>
-<tr><td>Agentic AI</td></tr>
-<tr><td>AI-Assisted Development</td></tr>
-</table>
-
-</td>
-
-</tr>
-</table>
-
-<hr>
-<!-- ================= GITHUB STATS ================= -->
-
-## 📊 GitHub Stats
-
-<table width="100%">
-<tr>
-
-<td width="33%" align="center">
-
-<img
-src="https://github-readme-stats.vercel.app/api?username=TashStack-18&show_icons=true&hide_rank=true&hide_border=true&bg_color=0d1117&title_color=d946ef&icon_color=c026d3&text_color=e5e7eb"
-width="100%"
-alt="GitHub Stats"
-/>
-
-</td>
-
-<td width="33%" align="center">
-
-<img
-src="https://github-readme-stats.vercel.app/api/top-langs/?username=TashStack-18&layout=compact&hide_border=true&bg_color=0d1117&title_color=d946ef&text_color=e5e7eb"
-width="100%"
-alt="Most Used Languages"
-/>
-
-</td>
-
-
-<td width="34%" align="center">
-
-<img
-  src="./profile/streak.svg"
-  width="100%"
-  alt="GitHub Streak Stats"
-/>
-
-</td>
-
-</tr>
-</table>
-
-<br>
-
-<hr>
-
-<!-- ================= CONTRIBUTION SNAKE ================= -->
-
-## 🐍 Contribution Journey
 
 <p align="center">
-
-<picture>
-  <source
-    media="(prefers-color-scheme: dark)"
-    srcset="https://raw.githubusercontent.com/TashStack-18/TashStack-18/output/github-snake-dark.svg"
-  />
-
-  <source
-    media="(prefers-color-scheme: light)"
-    srcset="https://raw.githubusercontent.com/TashStack-18/TashStack-18/output/github-snake.svg"
-  />
-
-  <img
-    src="https://raw.githubusercontent.com/TashStack-18/TashStack-18/output/github-snake.svg"
-    alt="GitHub Contribution Snake"
-    width="95%"
-  />
-
-</picture>
-
+  <img src="./assets/generated/about.svg" width="100%" alt="About me: I'm Tashvi Adhlakha, a second-year B.Tech CSE student at Jain University, specialising in AI &amp; ML, with a strong interest in AI, software development and creative problem-solving. I enjoy building projects, participating in hackathons, exploring emerging technologies and turning ideas into practical solutions. I also enjoy presentation design and visual communication, creating clear and engaging presentations that communicate ideas effectively.">
 </p>
-
-<br>
-
----
-
-<!-- ================= CONNECT ================= -->
-## 🤝 Let's Connect
-
-<p align="left">
-  <a href="https://www.linkedin.com/in/tashvi-adhlkha-39a4a6381">
-    <img src="https://img.shields.io/badge/LinkedIn-Tashvi_Adhlakha-6B21A8?style=for-the-badge&logo=linkedin&logoColor=F5D0FE&labelColor=1A1025" alt="LinkedIn">
-  </a>
-  &nbsp;&nbsp;
-  <a href="mailto:adhlakhatashvi@gmail.com">
-    <img src="https://img.shields.io/badge/Email-adhlakhatashvi%40gmail.com-C026D3?style=for-the-badge&logo=gmail&logoColor=FCE7F3&labelColor=1A1025" alt="Email">
-  </a>
-</p>
-
-<br>
-
----
 
 <p align="center">
+  <img src="./assets/generated/learning.svg" width="100%" alt="Currently learning: AI &amp; Machine Learning Fundamentals, Generative AI &amp; LLMs, Agentic AI, Full-Stack Development, Python / Java / C Fundamentals, AI-Assisted Development">
+</p>
 
-**Still learning. Still building. Still curious. ✨**
+<p align="center">
+  <img src="./assets/generated/stack.svg" width="100%" alt="AI tools: Gemini, Claude, Perplexity, Generative AI, Prompt Engineering, Google Colab, Canva, Antigravity IDE">
+</p>
 
-Let's build something interesting.
+<p align="center">
+  <img src="./assets/generated/icons.svg" width="100%" alt="Languages and tools: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS, Git, GitHub, VS Code, Next.js, NestJS">
+</p>
 
+<p align="center">
+  <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg" width="49%" alt="MICRO OS: A small operating system that schedules tasks, manages memory and runs programs."></a>
+  <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg" width="49%" alt="mindtrack: A private, explainable mood journal with encrypted entries and gentle insights."></a>
+  <img src="./assets/generated/project-dishaara.svg" width="49%" alt="Dishaara: AI tourism platform for safer, smarter, more personal travel across India.">
+  <img src="./assets/generated/project-nexora.svg" width="49%" alt="Nexora: Adaptive learning platform that personalises learning for students.">
+  <a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img src="./assets/generated/project-changerehearsal.svg" width="49%" alt="ChangeRehearsal: AI-assisted project exploring smarter software development workflows."></a>
+  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg" width="49%" alt="Gemini Journal: AI-powered personal journaling, built for the APAC GDG Challenge."></a>
+</p>
+
+<p align="center">
+  <img src="./assets/generated/hackathons.svg" width="100%" alt="Hackathons: Hack in the Hills 2026 (🥉 3rd place of 16,000+), Smart India Hackathon (✅ Qualified for Round 2), IBM Bob 2.0 Hackathon, Vivekananda Innovation Hackathon 2026, Build with APAC GDG Challenge">
+</p>
+
+<p align="center">
+  <img src="./assets/generated/stats.svg" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+</p>
+
+<p align="center">
+  <img src="./assets/generated/graph.svg" width="100%" alt="209 contributions in the last year">
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/tashvi-adhlkha-39a4a6381"><img src="https://img.shields.io/badge/LinkedIn-Tashvi%20Adhlakha-8B5CF6?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=3B1D63" alt="LinkedIn"></a>
+  <a href="mailto:adhlakhatashvi@gmail.com"><img src="https://img.shields.io/badge/Email-adhlakhatashvi%40gmail.com-EC4899?style=for-the-badge&logo=gmail&logoColor=white&labelColor=3B1D63" alt="Email"></a>
+</p>
+
+<p align="center">
+  <img src="./assets/generated/footer.svg" width="100%" alt="Thanks for stopping by">
 </p>

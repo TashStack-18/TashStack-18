@@ -1,0 +1,32 @@
+name: Daily profile refresh
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 08:00 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["profile.json", "scripts/**", "assets/avatars/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Rebuild the pictures with today's stats
+        run: node scripts/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit as Tashvi so it counts on the graph
+        run: |
+          git config user.name "Tashvi Adhlakha"
+          git config user.email "236082888+TashStack-18@users.noreply.github.com"
+          git add -A assets/generated assets/raw/icons.svg README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh profile stats for $(date -u +%F)"
+          git push

@@ -1,0 +1,197 @@
+{
+  "login": "TashStack-18",
+  "name": "Tashvi Adhlakha",
+  "role": "AI & ML · 2nd-year B.Tech CSE · Jain University",
+  "motto": "Still learning. Still building. Still curious.",
+  "linkedin": "https://www.linkedin.com/in/tashvi-adhlkha-39a4a6381",
+  "email": "adhlakhatashvi@gmail.com",
+  "card": {
+    "tagline": "Building with AI",
+    "skills": [
+      [
+        "Python · Java · C",
+        "CODE"
+      ],
+      [
+        "Generative AI",
+        "AI"
+      ],
+      [
+        "Next.js",
+        "WEB"
+      ]
+    ]
+  },
+  "highlight": {
+    "value": "🥉 3rd",
+    "label": "HACK IN THE HILLS 2026"
+  },
+  "about": [
+    "I'm Tashvi Adhlakha, a second-year B.Tech CSE student at Jain University, specialising in AI & ML, with a strong interest in AI, software development and creative problem-solving.",
+    "I enjoy building projects, participating in hackathons, exploring emerging technologies and turning ideas into practical solutions.",
+    "I also enjoy presentation design and visual communication, creating clear and engaging presentations that communicate ideas effectively."
+  ],
+  "icons": [
+    [
+      "python",
+      "Python"
+    ],
+    [
+      "java",
+      "Java"
+    ],
+    [
+      "c",
+      "C"
+    ],
+    [
+      "ts",
+      "TypeScript"
+    ],
+    [
+      "js",
+      "JavaScript"
+    ],
+    [
+      "rust",
+      "Rust"
+    ],
+    [
+      "html",
+      "HTML"
+    ],
+    [
+      "css",
+      "CSS"
+    ],
+    [
+      "git",
+      "Git"
+    ],
+    [
+      "github",
+      "GitHub"
+    ],
+    [
+      "vscode",
+      "VS Code"
+    ],
+    [
+      "nextjs",
+      "Next.js"
+    ],
+    [
+      "nestjs",
+      "NestJS"
+    ]
+  ],
+  "tools": [
+    "Gemini",
+    "Claude",
+    "Perplexity",
+    "Generative AI",
+    "Prompt Engineering",
+    "Google Colab",
+    "Canva",
+    "Antigravity IDE"
+  ],
+  "projects": [
+    {
+      "title": "MICRO OS",
+      "tag": "Rust · RISC-V",
+      "link": "https://github.com/TashStack-18/MICRO-Operating-System",
+      "lines": [
+        "A small operating system that schedules tasks,",
+        "manages memory and runs programs."
+      ]
+    },
+    {
+      "title": "mindtrack",
+      "tag": "Python · Flask",
+      "link": "https://github.com/TashStack-18/mindtrack",
+      "lines": [
+        "A private, explainable mood journal with",
+        "encrypted entries and gentle insights."
+      ]
+    },
+    {
+      "title": "Dishaara",
+      "tag": "AI · Tourism · Safety",
+      "link": "",
+      "lines": [
+        "AI tourism platform for safer, smarter,",
+        "more personal travel across India."
+      ]
+    },
+    {
+      "title": "Nexora",
+      "tag": "AI · Education",
+      "link": "",
+      "lines": [
+        "Adaptive learning platform that personalises",
+        "learning for students."
+      ]
+    },
+    {
+      "title": "ChangeRehearsal",
+      "tag": "AI · IBM Bob",
+      "link": "https://github.com/TashStack-18/CHANGE---REHEARSAL",
+      "lines": [
+        "AI-assisted project exploring smarter",
+        "software development workflows."
+      ]
+    },
+    {
+      "title": "Gemini Journal",
+      "tag": "Gemini · GDG",
+      "link": "https://github.com/TashStack-18/personal-gemini-journal",
+      "lines": [
+        "AI-powered personal journaling, built for",
+        "the APAC GDG Challenge."
+      ]
+    }
+  ],
+  "hackathons": [
+    {
+      "name": "Hack in the Hills 2026",
+      "result": "🥉 3rd place of 16,000+",
+      "about": "Project: Bayora",
+      "highlight": true
+    },
+    {
+      "name": "Smart India Hackathon",
+      "result": "✅ Qualified for Round 2",
+      "about": "Worked on an AI-driven tourism solution addressing travel discovery, safety and accessibility"
+    },
+    {
+      "name": "IBM Bob 2.0 Hackathon",
+      "about": "Participated in a second IBM Bob innovation challenge and explored AI-powered development workflows"
+    },
+    {
+      "name": "Vivekananda Innovation Hackathon 2026",
+      "about": "Participated in an innovation-focused hackathon and worked on technology-driven problem solving"
+    },
+    {
+      "name": "Build with APAC GDG Challenge",
+      "about": "Built Personal Gemini Journal as part of the APAC GDG Challenge"
+    }
+  ],
+  "learning": [
+    {
+      "title": "AI & Machine Learning",
+      "items": [
+        "AI & Machine Learning Fundamentals",
+        "Generative AI & LLMs",
+        "Agentic AI"
+      ]
+    },
+    {
+      "title": "Development & AI Tools",
+      "items": [
+        "Full-Stack Development",
+        "Python / Java / C Fundamentals",
+        "AI-Assisted Development"
+      ]
+    }
+  ]
+}
