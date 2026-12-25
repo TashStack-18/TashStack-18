@@ -1,11 +1,11 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=a7d878b0" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=d81964e1" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/about.svg?v=7397a34e" width="100%" alt="About me: I'm Tashvi Adhlakha, a second-year B.Tech CSE student at Jain University, specialising in AI &amp; ML, with a strong interest in AI, software development and creative problem-solving. I enjoy building projects, participating in hackathons, exploring emerging technologies and turning ideas into practical solutions. I also enjoy presentation design and visual communication, creating clear and engaging presentations that communicate ideas effectively.">
+  <img src="./assets/generated/about.svg?v=cd90b827" width="100%" alt="About me: Studying: 2nd-year B.Tech CSE (AI &amp; ML), Jain University; Focus: AI, software development, problem-solving; Building: Projects, hackathons and emerging tech; Solving: Turning ideas into practical solutions; Presenting: Clear, engaging visual communication">
 </p>
 
 <p align="center">
@@ -13,11 +13,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stack.svg?v=9c5a8bcb" width="100%" alt="AI tools: Gemini, Claude, Perplexity, Generative AI, Prompt Engineering, Google Colab, Canva, Antigravity IDE">
+  <img src="./assets/generated/stack.svg?v=389f6d54" width="100%" alt="AI tools: Gemini, Claude, Perplexity, Generative AI, Prompt Engineering, Google Colab, Canva, Antigravity IDE">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/icons.svg?v=2ef828fd" width="100%" alt="Languages and tools: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS, Git, GitHub, VS Code, Next.js, NestJS">
+  <img src="./assets/generated/icons.svg?v=ebd741ac" width="100%" alt="Languages and tools: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS, Git, GitHub, VS Code, Next.js, NestJS">
 </p>
 
 <p align="center">
@@ -30,15 +30,15 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/hackathons.svg?v=0db49991" width="100%" alt="Hackathons: Hack in the Hills 2026 (🥉 3rd place of 16,000+), Smart India Hackathon (✅ Qualified for Round 2), IBM Bob 2.0 Hackathon, Vivekananda Innovation Hackathon 2026, Build with APAC GDG Challenge">
+  <img src="./assets/generated/hackathons.svg?v=b2571af7" width="100%" alt="Hackathons: Hack in the Hills 2026 (🥉 3rd place of 16,000+), Smart India Hackathon (✅ Qualified for Round 2), IBM Bob 2.0 Hackathon, Vivekananda Innovation Hackathon 2026, Build with APAC GDG Challenge">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=e8fd8e24" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=bf835e4a" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=ea2af1db" width="100%" alt="212 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=d0dca709" width="100%" alt="213 contributions in the last year">
 </p>
 
 <p align="center">
@@ -47,5 +47,5 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/footer.svg?v=45f7a605" width="100%" alt="Thanks for stopping by">
+  <img src="./assets/generated/footer.svg?v=c5c58309" width="100%" alt="Thanks for stopping by">
 </p>
