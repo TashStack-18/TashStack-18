@@ -217,7 +217,7 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
 {
   // Each point in profile.json is [emoji, sentence]. Words between **stars** are highlighted.
   // Long sentences wrap onto a second line by themselves.
-  let y = 86;
+  let y = 90;
   const points = me.about.map(([icon, text], i) => {
     const parts = text.split("**");
     const words = parts.flatMap((part, n) => part.split(" ").filter(Boolean).map((word, k) =>
@@ -225,26 +225,27 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
     const lines = [[]];
     let length = 0;
     for (const w of words) {
-      if (length + w.word.length > 66 && !w.glue) { lines.push([]); length = 0; }
+      if (length + w.word.length > 74 && !w.glue) { lines.push([]); length = 0; }
       lines.at(-1).push(w);
       length += w.word.length + 1;
     }
     const top = y;
-    y += lines.length * 22 + 16;
+    y += lines.length * 23 + 13;
     return fade(0.5 + i * 0.35, `<text x="28" y="${top}" style="font-size:17px">${icon}</text>` + lines.map((line, n) =>
-      `<text x="62" y="${top + n * 22}" class="b" style="font-size:15px">${line.map((w, k) =>
+      `<text x="62" y="${top + n * 23}" class="b" style="font-size:16.5px">${line.map((w, k) =>
         `<tspan${w.bold ? ' class="cp"' : ""}>${k && !w.glue ? " " : ""}${esc(w.word)}</tspan>`).join("")}</text>`).join(""));
   }).join("");
   const chainY = y - 4;
   const items = points + fade(2.4, `<rect x="28" y="${chainY}" width="${me.cycle.length * 8.6 + 26}" height="30" rx="9" fill="url(#wash)" fill-opacity=".18" stroke="url(#line)"/>
     <text x="41" y="${chainY + 20}" class="b" style="font-family:Consolas,monospace;font-size:14px;font-weight:700">${esc(me.cycle)}</text>
     <text x="${me.cycle.length * 8.6 + 64}" y="${chainY + 20}" class="s" style="font-style:italic;font-size:14px">…repeat.</text>`);
-  const h = Math.max(290, chainY + 62);
+  const h = Math.max(300, chainY + 58);
 
-  out.about = svg(900, h, `${panel(6, 6, 620, h - 20)}
+  out.about = svg(900, h, `${panel(6, 6, 888, h - 12)}
     <text x="30" y="48" class="h">About me</text>
     ${items}
-    ${portrait(765, h / 2, 112)}`, "About me", portraitDefs);
+    ${portrait(752, h / 2, 108)}`, "About me",
+    portraitDefs + `<style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } }</style>`);
 }
 // ---- 2b. currently learning -------------------------------------------------
 {
