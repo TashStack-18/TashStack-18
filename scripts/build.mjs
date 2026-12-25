@@ -280,7 +280,7 @@ const out = {};
   out.stack = svg(900, h, `${panel(6, 6, 888, h - 12)}<text x="30" y="48" class="h">AI tools</text>${pills}
     <clipPath id="portrait"><circle cx="${cx}" cy="${cy}" r="94"/></clipPath>
     <circle cx="${cx}" cy="${cy}" r="94" fill="url(#face)"/>
-    <g clip-path="url(#portrait)"><image x="${cx - 106}" y="${cy - 98}" width="212" height="212" href="${png("pro")}"/></g>
+    <g clip-path="url(#portrait)"><image x="${cx - 106}" y="${cy - 98}" width="212" height="212" href="${png("main")}"/></g>
     <circle cx="${cx}" cy="${cy}" r="94" fill="none" stroke="url(#line)" stroke-width="3"/>
     <circle cx="${cx}" cy="${cy}" r="102" pathLength="100" fill="none" stroke="url(#line)" stroke-width="1.5" style="stroke-dasharray:22 78;animation:orbit 7s linear infinite"/>`,
     "AI tools: " + me.tools.join(", "), `<style>@keyframes orbit { to { stroke-dashoffset: -100; } }</style>
