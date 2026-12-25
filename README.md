@@ -1,7 +1,7 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=ea78b092" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=0c9a421f" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
@@ -17,12 +17,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg?v=3468b901" width="49%" alt="MICRO OS: A small operating system that schedules tasks, manages memory and runs programs."></a>
-  <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg?v=36fc880d" width="49%" alt="mindtrack: A private, explainable mood journal with encrypted entries and gentle insights."></a>
-  <a href="https://github.com/TashStack-18/SIH-main"><img src="./assets/generated/project-dishaara.svg?v=1b08ba44" width="49%" alt="Dishaara: AI tourism platform for safer, smarter, more personal travel across India."></a>
-  <img src="./assets/generated/project-nexora.svg?v=1c44f9a2" width="49%" alt="Nexora: Adaptive learning platform that personalises learning for students.">
-  <a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img src="./assets/generated/project-changerehearsal.svg?v=51146535" width="49%" alt="ChangeRehearsal: AI-assisted project exploring smarter software development workflows."></a>
-  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=a777c830" width="49%" alt="Gemini Journal: AI-powered personal journaling, built for the APAC GDG Challenge."></a>
+  <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg?v=467bf95f" width="49%" alt="MICRO OS (Personal project): A small operating system that schedules tasks, manages memory and runs programs."></a>
+  <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg?v=373440a1" width="49%" alt="mindtrack (Team project): A private, explainable mood journal with encrypted entries and gentle insights."></a>
+  <a href="https://github.com/TashStack-18/SIH-main"><img src="./assets/generated/project-dishaara.svg?v=1efe4e30" width="49%" alt="Dishaara (Team project): AI tourism platform for safer, smarter, more personal travel across India."></a>
+  <img src="./assets/generated/project-nexora.svg?v=b062c130" width="49%" alt="Nexora (Personal project): Adaptive learning platform that personalises learning for students.">
+  <a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img src="./assets/generated/project-changerehearsal.svg?v=e49c86df" width="49%" alt="ChangeRehearsal (Team project): AI-assisted project exploring smarter software development workflows."></a>
+  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=d7e8bf1b" width="49%" alt="Gemini Journal (Personal project): AI-powered personal journaling, built for the APAC GDG Challenge."></a>
 </p>
 
 <p align="center">
@@ -30,11 +30,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=f1cf048a" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=ea2609af" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=dcec7103" width="100%" alt="228 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=a182ff83" width="100%" alt="229 contributions in the last year">
 </p>
 
 <p align="center">
