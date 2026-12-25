@@ -215,28 +215,28 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
 
 // ---- 2. about, with the framed portrait --------------------------
 {
-  // Each point in profile.json is [emoji, sentence]. Words between **stars** are highlighted.
-  // Long sentences wrap onto a second line by themselves.
-  let y = 90;
-  const points = me.about.map(([icon, text], i) => {
+  // Each entry in "about" (profile.json) is one short paragraph. Words between **stars** are highlighted.
+  // Long paragraphs wrap onto more lines by themselves.
+  let y = 84;
+  const items0 = me.about.map((text, i) => {
     const parts = text.split("**");
     const words = parts.flatMap((part, n) => part.split(" ").filter(Boolean).map((word, k) =>
       ({ word, bold: n % 2 === 1, glue: k === 0 && n > 0 && !part.startsWith(" ") && !parts[n - 1].endsWith(" ") })));
     const lines = [[]];
     let length = 0;
     for (const w of words) {
-      if (length + w.word.length > 74 && !w.glue) { lines.push([]); length = 0; }
+      if (length + w.word.length > 76 && !w.glue) { lines.push([]); length = 0; }
       lines.at(-1).push(w);
       length += w.word.length + 1;
     }
     const top = y;
-    y += lines.length * 23 + 13;
-    return fade(0.5 + i * 0.35, `<text x="28" y="${top}" style="font-size:17px">${icon}</text>` + lines.map((line, n) =>
-      `<text x="62" y="${top + n * 23}" class="b" style="font-size:16.5px">${line.map((w, k) =>
+    y += lines.length * 22 + 14;
+    return fade(0.5 + i * 0.35, lines.map((line, n) =>
+      `<text x="30" y="${top + n * 22}" class="b" style="font-size:15.5px">${line.map((w, k) =>
         `<tspan${w.bold ? ' class="cp"' : ""}>${k && !w.glue ? " " : ""}${esc(w.word)}</tspan>`).join("")}</text>`).join(""));
   }).join("");
   const quoteY = y - 6;
-  const items = points + fade(2.4, `<rect x="30" y="${quoteY}" width="4" height="28" rx="2" fill="url(#wash)"/>
+  const items = items0 + fade(2.4, `<rect x="30" y="${quoteY}" width="4" height="28" rx="2" fill="url(#wash)"/>
     <text x="46" y="${quoteY + 20}" class="h" style="font-size:18px;font-style:italic">${esc(me.line)}</text>`);
   const h = Math.max(300, quoteY + 56);
 
@@ -494,11 +494,10 @@ me.projects.forEach((p, i) => {
   for (const [i, n] of count) {
     const x = X0 + Math.floor(i / 7) * P;
     const y = Y0 + (i % 7) * P;
-    cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="${LILAC}" fill-opacity=".09"/>`;
-    if (!n || !eatenAt.has(i)) continue;
-    const fill = n < 3 ? "#56308a" : n < 6 ? "#8b52c9" : n < 10 ? "#c864c4" : "#ff6fb5";
-    const t = Math.min(0.999, eatenAt.get(i) / last).toFixed(5);
-    cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="${fill}"><animate attributeName="opacity" dur="${DUR}s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;${t}"/></rect>`;
+    cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="url(#wall)" fill-opacity=".13"/>`;
+    if (!n) continue;
+    const strength = n < 3 ? ".72" : n < 6 ? ".84" : n < 10 ? ".93" : "1";
+    cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="url(#wash)" fill-opacity="${strength}" stroke="#ffd1f0" stroke-opacity=".55"/>`;
   }
 
   const lines = walls.map(([r, a, b]) => `M${X0 + a * P - 1} ${Y0 + r * P - 1}H${X0 + b * P - 1}`).join("") +
@@ -570,7 +569,7 @@ const badge = (href, label, message, color, logo) =>
 writeFileSync("README.md", [
   "<!-- This file is rebuilt automatically. Edit profile.json instead. -->\n",
   block("  " + pic("hero", `${me.name}: ${me.role}`)),
-  block("  " + pic("about", "About me: " + me.about.map((point) => point[1].replaceAll("**", "")).join(". ") + ". " + me.line)),
+  block("  " + pic("about", "About me: " + me.about.map((text) => text.replaceAll("**", "")).join(" ") + " " + me.line)),
   block("  " + pic("learning", "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "))),
   block("  " + pic("stack", "Tech stack: " + me.stack.map(([kind, items]) => `${kind}: ${items.join(", ")}`).join(". "))),
   block(me.projects.map((p) => {

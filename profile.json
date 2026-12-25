@@ -27,26 +27,10 @@
     "label": "HACK IN THE HILLS 2026"
   },
   "about": [
-    [
-      "🧠",
-      "Second-year **B.Tech CSE (AI & ML)** student at Jain University"
-    ],
-    [
-      "🔭",
-      "**Exploring AI and ML**, one creative problem at a time"
-    ],
-    [
-      "🚀",
-      "I build projects that turn ideas into **practical solutions**"
-    ],
-    [
-      "🏆",
-      "Took 🥉 at **Hack in the Hills 2026** out of 16,000+"
-    ],
-    [
-      "🎨",
-      "**Presentation design** that makes complex ideas click"
-    ]
+    "I'm a **second-year CSE (AI & ML) student** at Jain University who likes turning ideas into things people can actually use.",
+    "Right now I'm **exploring AI and ML**, from **generative AI and LLMs** to agentic AI, alongside **full-stack development**.",
+    "I learn by making: a **private mood journal**, an **AI tourism platform**, and hackathon builds like **Bayora**.",
+    "Away from the code, I enjoy **hackathons** and **presentation design** that makes complex ideas click."
   ],
   "icons": [
     [
