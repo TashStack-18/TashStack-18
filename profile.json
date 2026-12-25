@@ -68,14 +68,44 @@
   ],
   "projects": [
     {
-      "title": "MICRO OS",
-      "tag": "Rust · RISC-V",
-      "link": "https://github.com/TashStack-18/MICRO-Operating-System",
+      "title": "Bayora",
       "lines": [
-        "A small operating system that schedules tasks,",
-        "manages memory and runs programs."
+        "Shows that an AI red-team test was fair,",
+        "with a receipt anyone can verify."
       ],
-      "type": "Personal"
+      "tag": "AI security · eBPF",
+      "link": "https://github.com/TashStack-18/Bayora_HIH2026",
+      "type": "Team"
+    },
+    {
+      "title": "Dishaara",
+      "tag": "TypeScript · Next.js · AI",
+      "link": "https://github.com/TashStack-18/SIH-main",
+      "lines": [
+        "AI tourism platform for safer, smarter,",
+        "more personal travel across India."
+      ],
+      "type": "Team"
+    },
+    {
+      "title": "ChangeRehearsal",
+      "tag": "TypeScript · IBM Bob",
+      "link": "https://github.com/TashStack-18/CHANGE---REHEARSAL",
+      "lines": [
+        "AI-assisted project exploring smarter",
+        "software development workflows."
+      ],
+      "type": "Team"
+    },
+    {
+      "title": "SignForge",
+      "lines": [
+        "Builds training data for low-resource",
+        "sign languages, right in the browser."
+      ],
+      "tag": "Python · AI",
+      "link": "https://github.com/TashStack-18/signforge",
+      "type": "Team"
     },
     {
       "title": "mindtrack",
@@ -88,14 +118,24 @@
       "type": "Team"
     },
     {
-      "title": "Dishaara",
-      "tag": "AI · Tourism · Safety",
-      "link": "https://github.com/TashStack-18/SIH-main",
+      "title": "MICRO OS",
+      "tag": "Rust · RISC-V",
+      "link": "https://github.com/TashStack-18/MICRO-Operating-System",
       "lines": [
-        "AI tourism platform for safer, smarter,",
-        "more personal travel across India."
+        "A small operating system that schedules tasks,",
+        "manages memory and runs programs."
       ],
-      "type": "Team"
+      "type": "Personal"
+    },
+    {
+      "title": "Gemini Journal",
+      "tag": "TypeScript · Gemini · Firebase",
+      "link": "https://github.com/TashStack-18/personal-gemini-journal",
+      "lines": [
+        "AI-powered personal journaling, built for",
+        "the APAC GDG Challenge."
+      ],
+      "type": "Personal"
     },
     {
       "title": "Nexora",
@@ -108,23 +148,23 @@
       "type": "Personal"
     },
     {
-      "title": "ChangeRehearsal",
-      "tag": "AI · IBM Bob",
-      "link": "https://github.com/TashStack-18/CHANGE---REHEARSAL",
+      "title": "BooMode",
       "lines": [
-        "AI-assisted project exploring smarter",
-        "software development workflows."
+        "A Halloween decoration extension for",
+        "Chrome, made for a Turing Club audition."
       ],
-      "type": "Team"
+      "tag": "JavaScript · Chrome extension",
+      "link": "https://github.com/TashStack-18/BooMode",
+      "type": "Personal"
     },
     {
-      "title": "Gemini Journal",
-      "tag": "Gemini · GDG",
-      "link": "https://github.com/TashStack-18/personal-gemini-journal",
+      "title": "OS Lab",
       "lines": [
-        "AI-powered personal journaling, built for",
-        "the APAC GDG Challenge."
+        "My Semester 3 Operating Systems lab",
+        "work at Jain University."
       ],
+      "tag": "Operating systems · Coursework",
+      "link": "https://github.com/TashStack-18/Operating-Systems-Sem-3",
       "type": "Personal"
     }
   ],
@@ -136,7 +176,8 @@
       "result": "🥉 3rd place",
       "note": "out of 16,000+",
       "highlight": true,
-      "link": "https://github.com/TashStack-18/Bayora_HIH2026"
+      "link": "https://github.com/TashStack-18/Bayora_HIH2026",
+      "mine": "Part of the team behind Bayora."
     },
     {
       "name": "Smart India Hackathon",
@@ -145,14 +186,16 @@
       "result": "✅ Round 2",
       "note": "qualified",
       "highlight": true,
-      "link": "https://github.com/TashStack-18/SIH-main"
+      "link": "https://github.com/TashStack-18/SIH-main",
+      "mine": "Destination content and images, Heritage Yatra styling and the README."
     },
     {
       "name": "IBM Bob 2.0 Hackathon",
       "project": "ChangeRehearsal",
       "focus": "AI · Dev tools",
       "result": "Participated",
-      "link": "https://github.com/TashStack-18/CHANGE---REHEARSAL"
+      "link": "https://github.com/TashStack-18/CHANGE---REHEARSAL",
+      "mine": "Integration contract, end-to-end testing and the README."
     },
     {
       "name": "Vivekananda Innovation Hackathon 2026",
@@ -165,7 +208,8 @@
       "project": "Gemini Journal",
       "focus": "Gemini · Gen AI",
       "result": "Project built",
-      "link": "https://github.com/TashStack-18/personal-gemini-journal"
+      "link": "https://github.com/TashStack-18/personal-gemini-journal",
+      "mine": "Built Gemini Journal on my own."
     }
   ],
   "learning": [

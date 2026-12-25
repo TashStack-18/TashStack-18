@@ -325,6 +325,8 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
 
 // ---- 4. projects ------------------------------------------------------------
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+out["projects-title"] = svg(900, 62, `<text x="14" y="38" class="h">Projects</text>
+  <rect x="14" y="50" width="872" height="3" rx="1.5" fill="url(#wash)" fill-opacity=".8"/>`, "Projects");
 me.projects.forEach((p, i) => {
   out[`project-${slug(p.title)}`] = svg(440, 150, `${panel(4, 4, 432, 142, i * 0.15)}
     ${fade(0.3 + i * 0.15, `<text x="24" y="42" class="h" style="font-size:20px">${esc(p.title)}</text>
@@ -344,57 +346,65 @@ const hackathonRows = [];
   const wins = me.hackathons.filter((x) => x.highlight);
   const others = me.hackathons.filter((x) => !x.highlight);
   const tag = (item) => [item.project, item.focus].filter(Boolean).join("  ·  ");
+  const wrap = (text, max) => (text || "").split(" ").filter(Boolean).reduce((lines, word) => {
+    if (lines.length && (lines.at(-1) + " " + word).length <= max) lines[lines.length - 1] += " " + word;
+    else lines.push(word);
+    return lines;
+  }, []);
   const wide = (656 - 14 * (wins.length - 1)) / Math.max(1, wins.length);
   const big = wins.map((item, i) => {
     const x = 224 + i * (wide + 14);
     const [icon, ...value] = item.result.split(" ");
     return fade(0.5 + i * 0.25, `
-      <rect x="${x}" y="66" width="${wide}" height="166" rx="18" fill="url(#wash)" fill-opacity=".22" stroke="url(#line)" stroke-width="2"/>
+      <rect x="${x}" y="66" width="${wide}" height="222" rx="18" fill="url(#wash)" fill-opacity=".22" stroke="url(#line)" stroke-width="2"/>
       <text x="${x + 18}" y="118" style="font-size:40px">${icon}</text>
       <text x="${x + 78}" y="104" class="h" style="font-size:30px">${esc(value.join(" "))}</text>
       <text x="${x + 79}" y="127" class="s">${esc(item.note || "")}</text>
       <path d="M${x + 18} 146H${x + wide - 18}" stroke="url(#wash)" stroke-opacity=".6"/>
       <text x="${x + 18}" y="180" class="b" style="font-size:17px;font-weight:800">${esc(item.name)}</text>
       <text x="${x + 18}" y="208" class="cp" style="font-size:14px">${esc(tag(item))}</text>
+      ${item.mine ? `<text x="${x + 18}" y="236" class="s" style="font-weight:800">My part</text>` : ""}
+      ${wrap(item.mine, 46).map((line, n) => `<text x="${x + 18}" y="${254 + n * 16}" class="s">${esc(line)}</text>`).join("")}
       ${sparkle(x + wide - 22, 90, 8, i * 0.9)}`);
   });
   const small = others.map((item, i) => {
     const x = 30 + (i % 3) * 285;
-    const y = 248 + Math.floor(i / 3) * 112;
+    const y = 304 + Math.floor(i / 3) * 160;
     const lines = [""];
     for (const word of item.name.split(" ")) {
       if (lines.at(-1) && (lines.at(-1) + " " + word).length > 26) lines.push(word);
       else lines[lines.length - 1] += (lines.at(-1) ? " " : "") + word;
     }
     return fade(1 + i * 0.2, `
-      <rect x="${x}" y="${y}" width="270" height="100" rx="14" fill="url(#wash)" fill-opacity=".08"/>
-      <rect x="${x}" y="${y + 18}" width="4" height="64" rx="2" fill="url(#wash)"/>
+      <rect x="${x}" y="${y}" width="270" height="148" rx="14" fill="url(#wash)" fill-opacity=".08"/>
+      <rect x="${x}" y="${y + 18}" width="4" height="112" rx="2" fill="url(#wash)"/>
       ${lines.map((line, n) => `<text x="${x + 18}" y="${y + 26 + n * 18}" class="b" style="font-weight:700">${esc(line)}</text>`).join("")}
       <text x="${x + 18}" y="${y + 68}" class="cp" style="font-size:12px">${esc(tag(item))}</text>
-      <text x="${x + 18}" y="${y + 87}" class="s" style="font-size:12px">${esc(item.result)}</text>`);
+      <text x="${x + 18}" y="${y + 87}" class="s" style="font-size:12px">${esc(item.result)}</text>
+      ${wrap(item.mine, 40).map((line, n) => `<text x="${x + 18}" y="${y + 112 + n * 16}" class="s" style="font-size:12px">${esc(line)}</text>`).join("")}`);
   });
   const rowCount = Math.ceil(others.length / 3);
-  const h = 264 + rowCount * 112 - 4;
+  const h = 320 + rowCount * 160 - 4;
   const style = `<style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } }</style>`;
   // one piece: the whole card's frame, plus only what falls inside this window
   const piece = (name, x, y, w, ph, body, alt, link) => {
     out[name] = svg(w, ph, panel(6, 6, 888, h - 12) + body, alt, style, x, y);
     return { name, alt, link, width: Math.floor((w / 900) * 10000) / 100 };
   };
-  const title = `<text x="30" y="46" class="h">Hackathons and experiences</text>`;
-  hackathonRows.push([piece("hackathons-title", 0, 0, 900, 58, title, "Hackathons and experiences")]);
+  const title = `<text x="30" y="46" class="h">Hackathon projects</text>`;
+  hackathonRows.push([piece("hackathons-title", 0, 0, 900, 58, title, "Hackathon projects")]);
   const edges = [217, ...wins.slice(1).map((_, i) => Math.round(224 + (i + 1) * (wide + 14) - 7)), 900];
   hackathonRows.push([
-    piece("hackathons-trophy", 0, 58, 217, 182, hover("trophy", 18, 46, 196), ""),
-    ...wins.map((item, i) => piece(`hackathons-win-${i}`, edges[i], 58, edges[i + 1] - edges[i], 182, big[i], `${item.name}: ${item.result}`, item.link)),
+    piece("hackathons-trophy", 0, 58, 217, 238, hover("trophy", 18, 64, 196), ""),
+    ...wins.map((item, i) => piece(`hackathons-win-${i}`, edges[i], 58, edges[i + 1] - edges[i], 238, big[i], `${item.name}: ${item.result}. ${item.mine || ""}`, item.link)),
   ]);
   const cuts = [0, 307, 593, 900];
   for (let r = 0; r < rowCount; r++) {
-    const top = 240 + r * 112;
+    const top = 296 + r * 160;
     hackathonRows.push([0, 1, 2].map((c) => {
       const item = others[r * 3 + c];
-      return piece(`hackathons-tile-${r * 3 + c}`, cuts[c], top, cuts[c + 1] - cuts[c], r === rowCount - 1 ? h - top : 112,
-        item ? small[r * 3 + c] : "", item ? `${item.name}: ${item.result}` : "", item?.link);
+      return piece(`hackathons-tile-${r * 3 + c}`, cuts[c], top, cuts[c + 1] - cuts[c], r === rowCount - 1 ? h - top : 160,
+        item ? small[r * 3 + c] : "", item ? `${item.name}: ${item.result}. ${item.mine || ""}` : "", item?.link);
     }));
   }
 }
@@ -597,6 +607,7 @@ writeFileSync("README.md", [
   block("  " + pic("about", "About me: " + me.about.map((text) => text.replaceAll("**", "")).join(" ") + " " + me.line)),
   block("  " + pic("learning", "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "))),
   block("  " + pic("stack", "Tech stack: " + me.stack.map(([kind, items]) => `${kind}: ${items.join(", ")}`).join(". "))),
+  block("  " + pic("projects-title", "Projects")),
   block(me.projects.map((p) => {
     const image = pic(`project-${slug(p.title)}`, `${p.title}${p.type ? ` (${p.type} project)` : ""}: ${p.lines.join(" ")}`, "49%");
     return p.link ? `  <a href="${attr(p.link)}">${image}</a>` : "  " + image;
