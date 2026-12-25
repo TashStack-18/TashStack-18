@@ -391,8 +391,8 @@ const hackathonRows = [];
     out[name] = svg(w, ph, panel(6, 6, 888, h - 12) + body, alt, style, x, y);
     return { name, alt, link, width: Math.floor((w / 900) * 10000) / 100 };
   };
-  const title = `<text x="30" y="46" class="h">Hackathon projects</text>`;
-  hackathonRows.push([piece("hackathons-title", 0, 0, 900, 58, title, "Hackathon projects")]);
+  const title = `<text x="30" y="46" class="h">Hackathon projects and experiences</text>`;
+  hackathonRows.push([piece("hackathons-title", 0, 0, 900, 58, title, "Hackathon projects and experiences")]);
   const edges = [217, ...wins.slice(1).map((_, i) => Math.round(224 + (i + 1) * (wide + 14) - 7)), 900];
   hackathonRows.push([
     piece("hackathons-trophy", 0, 58, 217, 238, hover("trophy", 18, 64, 196), ""),
