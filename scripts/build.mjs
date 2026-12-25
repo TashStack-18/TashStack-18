@@ -358,37 +358,34 @@ const hackathonRows = [];
     const x = 224 + i * (wide + 14);
     const [icon, ...value] = item.result.split(" ");
     return fade(0.5 + i * 0.25, `
-      <rect x="${x}" y="66" width="${wide}" height="222" rx="18" fill="url(#wash)" fill-opacity=".22" stroke="url(#line)" stroke-width="2"/>
+      <rect x="${x}" y="66" width="${wide}" height="204" rx="18" fill="url(#wash)" fill-opacity=".22" stroke="url(#line)" stroke-width="2"/>
       <text x="${x + 18}" y="118" style="font-size:40px">${icon}</text>
       <text x="${x + 78}" y="104" class="h" style="font-size:30px">${esc(value.join(" "))}</text>
       <text x="${x + 79}" y="127" class="s">${esc(item.note || "")}</text>
       <path d="M${x + 18} 146H${x + wide - 18}" stroke="url(#wash)" stroke-opacity=".6"/>
       <text x="${x + 18}" y="180" class="b" style="font-size:17px;font-weight:800">${esc(item.name)}</text>
       <text x="${x + 18}" y="208" class="cp" style="font-size:14px">${esc(tag(item))}</text>
-      ${item.mine ? `<rect x="${x + 12}" y="220" width="${wide - 24}" height="60" rx="12" fill="#000" fill-opacity=".24" stroke="url(#wash)" stroke-opacity=".55"/>
-      <text x="${x + 24}" y="237" class="cp" style="font-size:10px;letter-spacing:1.6px">MY ROLE</text>` : ""}
-      ${wrap(item.mine, 44).map((line, n) => `<text x="${x + 24}" y="${254 + n * 16}" class="b" style="font-size:12.5px">${esc(line)}</text>`).join("")}
+      ${wrap(item.mine, 44).map((line, n) => `<text x="${x + 18}" y="${236 + n * 17}" class="b" style="font-size:12.5px">${esc(line)}</text>`).join("")}
       ${sparkle(x + wide - 22, 90, 8, i * 0.9)}`);
   });
   const small = others.map((item, i) => {
     const x = 30 + (i % 3) * 285;
-    const y = 304 + Math.floor(i / 3) * 160;
+    const y = 286 + Math.floor(i / 3) * 152;
     const lines = [""];
     for (const word of item.name.split(" ")) {
       if (lines.at(-1) && (lines.at(-1) + " " + word).length > 26) lines.push(word);
       else lines[lines.length - 1] += (lines.at(-1) ? " " : "") + word;
     }
     return fade(1 + i * 0.2, `
-      <rect x="${x}" y="${y}" width="270" height="148" rx="14" fill="url(#wash)" fill-opacity=".08"/>
-      <rect x="${x}" y="${y + 18}" width="4" height="112" rx="2" fill="url(#wash)"/>
+      <rect x="${x}" y="${y}" width="270" height="140" rx="14" fill="url(#wash)" fill-opacity=".08"/>
+      <rect x="${x}" y="${y + 18}" width="4" height="104" rx="2" fill="url(#wash)"/>
       ${lines.map((line, n) => `<text x="${x + 18}" y="${y + 26 + n * 18}" class="b" style="font-weight:700">${esc(line)}</text>`).join("")}
       <text x="${x + 18}" y="${y + 68}" class="cp" style="font-size:12px">${esc(tag(item))}</text>
       <text x="${x + 18}" y="${y + 87}" class="s" style="font-size:12px">${esc(item.result)}</text>
-      ${item.mine ? `<rect x="${x + 14}" y="${y + 96}" width="244" height="42" rx="10" fill="#000" fill-opacity=".24" stroke="url(#wash)" stroke-opacity=".45"/>` : ""}
-      ${wrap(item.mine, 39).map((line, n, all) => `<text x="${x + 24}" y="${y + (all.length > 1 ? 113 : 121) + n * 16}" class="b" style="font-size:11.5px">${esc(line)}</text>`).join("")}`);
+      ${wrap(item.mine, 39).map((line, n) => `<text x="${x + 18}" y="${y + 111 + n * 16}" class="b" style="font-size:11.5px">${esc(line)}</text>`).join("")}`);
   });
   const rowCount = Math.ceil(others.length / 3);
-  const h = 320 + rowCount * 160 - 4;
+  const h = 302 + rowCount * 152 - 4;
   const style = `<style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } } .draw { animation: none; stroke-dasharray: none; }</style>`;
   // one piece: the whole card's frame, plus only what falls inside this window
   const piece = (name, x, y, w, ph, body, alt, link) => {
@@ -399,15 +396,15 @@ const hackathonRows = [];
   hackathonRows.push([piece("hackathons-title", 0, 0, 900, 58, title, "Hackathon projects and experiences")]);
   const edges = [217, ...wins.slice(1).map((_, i) => Math.round(224 + (i + 1) * (wide + 14) - 7)), 900];
   hackathonRows.push([
-    piece("hackathons-trophy", 0, 58, 217, 238, hover("trophy", 18, 64, 196), ""),
-    ...wins.map((item, i) => piece(`hackathons-win-${i}`, edges[i], 58, edges[i + 1] - edges[i], 238, big[i], `${item.name}: ${item.result}. ${item.mine || ""}`, item.link)),
+    piece("hackathons-trophy", 0, 58, 217, 220, hover("trophy", 18, 62, 196), ""),
+    ...wins.map((item, i) => piece(`hackathons-win-${i}`, edges[i], 58, edges[i + 1] - edges[i], 220, big[i], `${item.name}: ${item.result}. ${item.mine || ""}`, item.link)),
   ]);
   const cuts = [0, 307, 593, 900];
   for (let r = 0; r < rowCount; r++) {
-    const top = 296 + r * 160;
+    const top = 278 + r * 152;
     hackathonRows.push([0, 1, 2].map((c) => {
       const item = others[r * 3 + c];
-      return piece(`hackathons-tile-${r * 3 + c}`, cuts[c], top, cuts[c + 1] - cuts[c], r === rowCount - 1 ? h - top : 160,
+      return piece(`hackathons-tile-${r * 3 + c}`, cuts[c], top, cuts[c + 1] - cuts[c], r === rowCount - 1 ? h - top : 152,
         item ? small[r * 3 + c] : "", item ? `${item.name}: ${item.result}. ${item.mine || ""}` : "", item?.link);
     }));
   }
