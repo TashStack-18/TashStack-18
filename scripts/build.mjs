@@ -81,15 +81,17 @@ const style = `<style>
   .b { font-size: 14px; }
   .s { font-size: 12px; fill: #c5b4e3; }
   .k { font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: ${PINK}; }
-  .in { animation: in .7s ease both; }
-  .draw { stroke-dasharray: 100; animation: draw 1.6s ease both; }
+  .in { animation: in 9s ease infinite both; }
+  .once { animation: once .7s ease both; }
+  .draw { stroke-dasharray: 100; animation: draw 9s ease infinite both; }
   .bob { animation: bob 3.6s ease-in-out infinite; }
   .breathe { animation: breathe 3.6s ease-in-out infinite; }
   @keyframes breathe { 50% { transform: translateY(4px); } }
   .sway { animation: sway 2.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
   .spark { animation: twinkle 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
-  @keyframes draw { from { stroke-dashoffset: 100; } }
+  @keyframes in { 0%, 100% { opacity: 0; transform: translateY(16px); } 9%, 95% { opacity: 1; transform: translateY(0); } }
+  @keyframes once { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes draw { 0% { stroke-dashoffset: 100; } 18%, 100% { stroke-dashoffset: 0; } }
   @keyframes bob { 50% { transform: translateY(-7px); } }
   @keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
   @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
@@ -387,7 +389,7 @@ const hackathonRows = [];
   });
   const rowCount = Math.ceil(others.length / 3);
   const h = 320 + rowCount * 160 - 4;
-  const style = `<style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } }</style>`;
+  const style = `<style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } } .draw { animation: none; stroke-dasharray: none; }</style>`;
   // one piece: the whole card's frame, plus only what falls inside this window
   const piece = (name, x, y, w, ph, body, alt, link) => {
     out[name] = svg(w, ph, panel(6, 6, 888, h - 12) + body, alt, style, x, y);
@@ -454,7 +456,7 @@ const hackathonRows = [];
     const y = 190 + (week + day) * TH - h;
     const c = tops[level];
     const o = level ? 1 : 0.28;
-    return { order: week + day, svg: `<g class="in" style="animation-delay:${(0.6 + week * 0.025).toFixed(2)}s"><g opacity="${o}">
+    return { order: week + day, svg: `<g class="once" style="animation-delay:${(0.6 + week * 0.025).toFixed(2)}s"><g opacity="${o}">
       <path d="M${x} ${y}l${TW} ${TH}l${-TW} ${TH}l${-TW} ${-TH}z" fill="${c}"/>
       <path d="M${x - TW} ${y + TH}l${TW} ${TH}v${h}l${-TW} ${-TH}z" fill="${c}"/><path d="M${x - TW} ${y + TH}l${TW} ${TH}v${h}l${-TW} ${-TH}z" fill="#000" opacity=".22"/>
       <path d="M${x} ${y + 2 * TH}l${TW} ${-TH}v${h}l${-TW} ${TH}z" fill="${c}"/><path d="M${x} ${y + 2 * TH}l${TW} ${-TH}v${h}l${-TW} ${TH}z" fill="#000" opacity=".4"/>
