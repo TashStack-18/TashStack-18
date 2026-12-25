@@ -1,11 +1,11 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=6ded2ae2" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=0489e529" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/about.svg?v=369ab04f" width="100%" alt="About me: CSE (AI &amp; ML) student who'd rather build it than just talk about it. Exploring Generative AI, LLMs and agentic AI. Took 🥉 at Hack in the Hills 2026 out of 16,000+. Through to Round 2 of the Smart India Hackathon. I design presentations that make ideas click">
+  <img src="./assets/generated/about.svg?v=c4fa90e5" width="100%" alt="About me: Second-year B.Tech CSE (AI &amp; ML) student at Jain University. Currently exploring AI and ML. Into AI, software development and creative problem-solving. I love building projects and joining hackathons. Exploring new tech and turning ideas into practical solutions. Presentation design that gets ideas across clearly">
 </p>
 
 <p align="center">
@@ -34,11 +34,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=92a5c4b0" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=b8e75e95" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=e6d729c6" width="100%" alt="216 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=66b91a3c" width="100%" alt="217 contributions in the last year">
 </p>
 
 <p align="center">
