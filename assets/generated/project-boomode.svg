@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="150" viewBox="0 0 440 150" role="img" aria-label="BooMode: A Halloween decoration extension for Chrome, made for a Turing Club audition."><style>
+  text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #f4edff; }
+  .h { font-size: 24px; font-weight: 800; fill: url(#ink); }
+  .b { font-size: 14px; }
+  .s { font-size: 12px; fill: #c5b4e3; }
+  .k { font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #ff6fb5; }
+  .in { animation: in .7s ease both; }
+  .draw { stroke-dasharray: 100; animation: draw 1.6s ease both; }
+  .bob { animation: bob 3.6s ease-in-out infinite; }
+  .breathe { animation: breathe 3.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: translateY(4px); } }
+  .sway { animation: sway 2.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  .spark { animation: twinkle 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes draw { from { stroke-dashoffset: 100; } }
+  @keyframes bob { 50% { transform: translateY(-7px); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-color-scheme: light) {
+    text { fill: #2b1a47; } .s { fill: #6b5890; } .k { fill: #c2307c; }
+    .h { fill: url(#inkDark); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style><defs>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#b98cff"/><stop offset=".55" stop-color="#ff6fb5"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+  <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#d9c2ff"/><stop offset=".55" stop-color="#ff9fd0"/><stop offset="1" stop-color="#d9c2ff"/></linearGradient>
+  <linearGradient id="inkDark" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#d6338a"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#a970ff"/><stop offset=".55" stop-color="#ff5fae"/><stop offset="1" stop-color="#a970ff"/></linearGradient>
+</defs>
+  <rect x="4" y="4" width="432" height="142" rx="16" fill="url(#wash)" fill-opacity=".07"/>
+  <rect x="4" y="4" width="432" height="142" rx="16" pathLength="100" fill="none" stroke="url(#line)" stroke-width="2" class="draw" style="animation-delay:1.2s"/>
+    <g class="in" style="animation-delay:1.50s"><text x="24" y="42" class="h" style="font-size:20px">BooMode</text>
+    <text x="24" y="72" class="b">A Halloween decoration extension for</text><text x="24" y="92" class="b">Chrome, made for a Turing Club audition.</text>
+    <circle cx="29" cy="123" r="5" fill="url(#line)"/><text x="42" y="127" class="s">JavaScript · Chrome extension</text>
+    <rect x="330" y="110" width="88" height="25" rx="12.5" fill="url(#wash)" fill-opacity=".3" stroke="url(#line)" stroke-width="1.5"/>
+    <text x="374" y="127" text-anchor="middle" class="b" style="font-size:12px;font-weight:700">Personal</text></g>
+    <path class="spark" style="animation-delay:4s" fill="#ff6fb5" d="M408 22Q408 30 416 30Q408 30 408 38Q408 30 400 30Q408 30 408 22Z"/></svg>

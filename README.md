@@ -1,7 +1,7 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=0c9a421f" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=4abac697" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
@@ -17,24 +17,32 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg?v=467bf95f" width="49%" alt="MICRO OS (Personal project): A small operating system that schedules tasks, manages memory and runs programs."></a>
-  <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg?v=373440a1" width="49%" alt="mindtrack (Team project): A private, explainable mood journal with encrypted entries and gentle insights."></a>
-  <a href="https://github.com/TashStack-18/SIH-main"><img src="./assets/generated/project-dishaara.svg?v=1efe4e30" width="49%" alt="Dishaara (Team project): AI tourism platform for safer, smarter, more personal travel across India."></a>
-  <img src="./assets/generated/project-nexora.svg?v=b062c130" width="49%" alt="Nexora (Personal project): Adaptive learning platform that personalises learning for students.">
-  <a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img src="./assets/generated/project-changerehearsal.svg?v=e49c86df" width="49%" alt="ChangeRehearsal (Team project): AI-assisted project exploring smarter software development workflows."></a>
-  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=d7e8bf1b" width="49%" alt="Gemini Journal (Personal project): AI-powered personal journaling, built for the APAC GDG Challenge."></a>
+  <img src="./assets/generated/projects-title.svg?v=66511dc8" width="100%" alt="Projects">
 </p>
 
 <p align="center">
-<a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-title.svg?v=e933ba3f" width="100%" alt="Hackathons and experiences"></a><br><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-trophy.svg?v=1966881a" width="24.11%" alt=""></a><a href="https://github.com/TashStack-18/Bayora_HIH2026"><img align="top" src="./assets/generated/hackathons-win-0.svg?v=9f772c16" width="37.22%" alt="Hack in the Hills 2026: 🥉 3rd place"></a><a href="https://github.com/TashStack-18/SIH-main"><img align="top" src="./assets/generated/hackathons-win-1.svg?v=f4574134" width="38.66%" alt="Smart India Hackathon: ✅ Round 2"></a><br><a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img align="top" src="./assets/generated/hackathons-tile-0.svg?v=923a2571" width="34.11%" alt="IBM Bob 2.0 Hackathon: Participated"></a><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-tile-1.svg?v=12f8eead" width="31.77%" alt="Vivekananda Innovation Hackathon 2026: Participated"></a><a href="https://github.com/TashStack-18/personal-gemini-journal"><img align="top" src="./assets/generated/hackathons-tile-2.svg?v=034843ba" width="34.11%" alt="Build with APAC GDG Challenge: Project built"></a>
+  <a href="https://github.com/TashStack-18/Bayora_HIH2026"><img src="./assets/generated/project-bayora.svg?v=8bd77efc" width="49%" alt="Bayora (Team project): Shows that an AI red-team test was fair, with a receipt anyone can verify."></a>
+  <a href="https://github.com/TashStack-18/SIH-main"><img src="./assets/generated/project-dishaara.svg?v=1444c62e" width="49%" alt="Dishaara (Team project): AI tourism platform for safer, smarter, more personal travel across India."></a>
+  <a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img src="./assets/generated/project-changerehearsal.svg?v=78724d99" width="49%" alt="ChangeRehearsal (Team project): AI-assisted project exploring smarter software development workflows."></a>
+  <a href="https://github.com/TashStack-18/signforge"><img src="./assets/generated/project-signforge.svg?v=0e27eb60" width="49%" alt="SignForge (Team project): Builds training data for low-resource sign languages, right in the browser."></a>
+  <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg?v=595ce38b" width="49%" alt="mindtrack (Team project): A private, explainable mood journal with encrypted entries and gentle insights."></a>
+  <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg?v=34e5f7a7" width="49%" alt="MICRO OS (Personal project): A small operating system that schedules tasks, manages memory and runs programs."></a>
+  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=795a9726" width="49%" alt="Gemini Journal (Personal project): AI-powered personal journaling, built for the APAC GDG Challenge."></a>
+  <img src="./assets/generated/project-nexora.svg?v=2dbee194" width="49%" alt="Nexora (Personal project): Adaptive learning platform that personalises learning for students.">
+  <a href="https://github.com/TashStack-18/BooMode"><img src="./assets/generated/project-boomode.svg?v=870b55cb" width="49%" alt="BooMode (Personal project): A Halloween decoration extension for Chrome, made for a Turing Club audition."></a>
+  <a href="https://github.com/TashStack-18/Operating-Systems-Sem-3"><img src="./assets/generated/project-os-lab.svg?v=1b48a8b4" width="49%" alt="OS Lab (Personal project): My Semester 3 Operating Systems lab work at Jain University."></a>
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=ea2609af" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+<a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-title.svg?v=496b297b" width="100%" alt="Hackathon projects"></a><br><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-trophy.svg?v=c131ace1" width="24.11%" alt=""></a><a href="https://github.com/TashStack-18/Bayora_HIH2026"><img align="top" src="./assets/generated/hackathons-win-0.svg?v=ddea0456" width="37.22%" alt="Hack in the Hills 2026: 🥉 3rd place. Part of the team behind Bayora."></a><a href="https://github.com/TashStack-18/SIH-main"><img align="top" src="./assets/generated/hackathons-win-1.svg?v=003e802b" width="38.66%" alt="Smart India Hackathon: ✅ Round 2. Destination content and images, Heritage Yatra styling and the README."></a><br><a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img align="top" src="./assets/generated/hackathons-tile-0.svg?v=396f8d5b" width="34.11%" alt="IBM Bob 2.0 Hackathon: Participated. Integration contract, end-to-end testing and the README."></a><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-tile-1.svg?v=f49c4b77" width="31.77%" alt="Vivekananda Innovation Hackathon 2026: Participated. "></a><a href="https://github.com/TashStack-18/personal-gemini-journal"><img align="top" src="./assets/generated/hackathons-tile-2.svg?v=e727f97c" width="34.11%" alt="Build with APAC GDG Challenge: Project built. Built Gemini Journal on my own."></a>
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=a182ff83" width="100%" alt="229 contributions in the last year">
+  <img src="./assets/generated/stats.svg?v=76023243" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+</p>
+
+<p align="center">
+  <img src="./assets/generated/graph.svg?v=7ce8850e" width="100%" alt="230 contributions in the last year">
 </p>
 
 <p align="center">
