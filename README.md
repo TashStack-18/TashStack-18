@@ -1,23 +1,23 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=0489e529" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=ff40d33c" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/about.svg?v=c4fa90e5" width="100%" alt="About me: Second-year B.Tech CSE (AI &amp; ML) student at Jain University. Currently exploring AI and ML. Into AI, software development and creative problem-solving. I love building projects and joining hackathons. Exploring new tech and turning ideas into practical solutions. Presentation design that gets ideas across clearly">
+  <img src="./assets/generated/about.svg?v=c1c89372" width="100%" alt="About me: AI &amp; ML undergrad at Jain University, year two. Exploring AI and ML, from LLMs to AI agents. Built a tiny operating system in Rust that runs on RISC-V. Took 🥉 at Hack in the Hills 2026 out of 16,000+. I turn ideas into sharp, clear presentations. Curious enough to start. Stubborn enough to finish.">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/learning.svg?v=d800a3ef" width="100%" alt="Currently learning: AI &amp; Machine Learning Fundamentals, Generative AI &amp; LLMs, Agentic AI, Full-Stack Development, Python / Java / C Fundamentals, AI-Assisted Development">
+  <img src="./assets/generated/learning.svg?v=9084ebc0" width="100%" alt="Currently learning: AI &amp; Machine Learning Fundamentals, Generative AI &amp; LLMs, Agentic AI, Full-Stack Development, Python / Java / C Fundamentals, AI-Assisted Development">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stack.svg?v=389f6d54" width="100%" alt="AI tools: Gemini, Claude, Perplexity, Generative AI, Prompt Engineering, Google Colab, Canva, Antigravity IDE">
+  <img src="./assets/generated/stack.svg?v=a8d0708f" width="100%" alt="AI tools: Gemini, Claude, Perplexity, Generative AI, Prompt Engineering, Google Colab, Canva, Antigravity IDE">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/icons.svg?v=15430e12" width="100%" alt="Languages: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS">
+  <img src="./assets/generated/icons.svg?v=31c78d3f" width="100%" alt="Languages: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS">
 </p>
 
 <p align="center">
@@ -34,11 +34,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=b8e75e95" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=e98d5403" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=66b91a3c" width="100%" alt="217 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=ce230c10" width="100%" alt="218 contributions in the last year">
 </p>
 
 <p align="center">
