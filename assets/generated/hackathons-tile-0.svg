@@ -38,4 +38,5 @@
       <text x="48" y="330" class="b" style="font-weight:700">IBM Bob 2.0 Hackathon</text>
       <text x="48" y="372" class="cp" style="font-size:12px">ChangeRehearsal  ·  AI · Dev tools</text>
       <text x="48" y="391" class="s" style="font-size:12px">Participated</text>
-      <text x="48" y="416" class="s" style="font-size:12px">Integration contract, end-to-end testing</text><text x="48" y="432" class="s" style="font-size:12px">and the README.</text></g></svg>
+      <rect x="44" y="400" width="244" height="42" rx="10" fill="#000" fill-opacity=".24" stroke="url(#wash)" stroke-opacity=".45"/>
+      <text x="54" y="417" class="b" style="font-size:11.5px">Integration contract, end-to-end</text><text x="54" y="433" class="b" style="font-size:11.5px">testing and the README.</text></g></svg>

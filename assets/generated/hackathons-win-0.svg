@@ -40,6 +40,7 @@
       <path d="M242 146H527" stroke="url(#wash)" stroke-opacity=".6"/>
       <text x="242" y="180" class="b" style="font-size:17px;font-weight:800">Hack in the Hills 2026</text>
       <text x="242" y="208" class="cp" style="font-size:14px">Bayora  ·  AI · Security</text>
-      <text x="242" y="236" class="s" style="font-weight:800">My part</text>
-      <text x="242" y="254" class="s">Part of the team behind Bayora.</text>
+      <rect x="236" y="220" width="297" height="60" rx="12" fill="#000" fill-opacity=".24" stroke="url(#wash)" stroke-opacity=".55"/>
+      <text x="248" y="237" class="cp" style="font-size:10px;letter-spacing:1.6px">MY ROLE</text>
+      <text x="248" y="254" class="b" style="font-size:12.5px">Part of the team behind Bayora.</text>
       <path class="spark" style="animation-delay:0s" fill="#ff6fb5" d="M523 82Q523 90 531 90Q523 90 523 98Q523 90 515 90Q523 90 523 82Z"/></g></svg>

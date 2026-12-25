@@ -40,6 +40,7 @@
       <path d="M577 146H862" stroke="url(#wash)" stroke-opacity=".6"/>
       <text x="577" y="180" class="b" style="font-size:17px;font-weight:800">Smart India Hackathon</text>
       <text x="577" y="208" class="cp" style="font-size:14px">Dishaara  ·  AI · Tourism</text>
-      <text x="577" y="236" class="s" style="font-weight:800">My part</text>
-      <text x="577" y="254" class="s">Destination content and images, Heritage Yatra</text><text x="577" y="270" class="s">styling and the README.</text>
+      <rect x="571" y="220" width="297" height="60" rx="12" fill="#000" fill-opacity=".24" stroke="url(#wash)" stroke-opacity=".55"/>
+      <text x="583" y="237" class="cp" style="font-size:10px;letter-spacing:1.6px">MY ROLE</text>
+      <text x="583" y="254" class="b" style="font-size:12.5px">Destination content and images, Heritage</text><text x="583" y="270" class="b" style="font-size:12.5px">Yatra styling and the README.</text>
       <path class="spark" style="animation-delay:0.9s" fill="#ff6fb5" d="M858 82Q858 90 866 90Q858 90 858 98Q858 90 850 90Q858 90 858 82Z"/></g></svg>

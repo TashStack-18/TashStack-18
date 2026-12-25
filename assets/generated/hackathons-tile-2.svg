@@ -38,4 +38,5 @@
       <text x="618" y="330" class="b" style="font-weight:700">Build with APAC GDG</text><text x="618" y="348" class="b" style="font-weight:700">Challenge</text>
       <text x="618" y="372" class="cp" style="font-size:12px">Gemini Journal  ·  Gemini · Gen AI</text>
       <text x="618" y="391" class="s" style="font-size:12px">Project built</text>
-      <text x="618" y="416" class="s" style="font-size:12px">Built Gemini Journal on my own.</text></g></svg>
+      <rect x="614" y="400" width="244" height="42" rx="10" fill="#000" fill-opacity=".24" stroke="url(#wash)" stroke-opacity=".45"/>
+      <text x="624" y="425" class="b" style="font-size:11.5px">Built Gemini Journal on my own.</text></g></svg>

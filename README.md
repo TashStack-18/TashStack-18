@@ -1,7 +1,7 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=015f7736" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=a47c0b49" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
@@ -30,15 +30,15 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-title.svg?v=135decb6" width="100%" alt="Hackathon projects and experiences"></a><br><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-trophy.svg?v=c131ace1" width="24.11%" alt=""></a><a href="https://github.com/TashStack-18/Bayora_HIH2026"><img align="top" src="./assets/generated/hackathons-win-0.svg?v=ddea0456" width="37.22%" alt="Hack in the Hills 2026: 🥉 3rd place. Part of the team behind Bayora."></a><a href="https://github.com/TashStack-18/SIH-main"><img align="top" src="./assets/generated/hackathons-win-1.svg?v=003e802b" width="38.66%" alt="Smart India Hackathon: ✅ Round 2. Destination content and images, Heritage Yatra styling and the README."></a><br><a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img align="top" src="./assets/generated/hackathons-tile-0.svg?v=396f8d5b" width="34.11%" alt="IBM Bob 2.0 Hackathon: Participated. Integration contract, end-to-end testing and the README."></a><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-tile-1.svg?v=f49c4b77" width="31.77%" alt="Vivekananda Innovation Hackathon 2026: Participated. "></a><a href="https://github.com/TashStack-18/personal-gemini-journal"><img align="top" src="./assets/generated/hackathons-tile-2.svg?v=e727f97c" width="34.11%" alt="Build with APAC GDG Challenge: Project built. Built Gemini Journal on my own."></a>
+<a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-title.svg?v=135decb6" width="100%" alt="Hackathon projects and experiences"></a><br><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-trophy.svg?v=c131ace1" width="24.11%" alt=""></a><a href="https://github.com/TashStack-18/Bayora_HIH2026"><img align="top" src="./assets/generated/hackathons-win-0.svg?v=c9806f6a" width="37.22%" alt="Hack in the Hills 2026: 🥉 3rd place. Part of the team behind Bayora."></a><a href="https://github.com/TashStack-18/SIH-main"><img align="top" src="./assets/generated/hackathons-win-1.svg?v=8a0085d4" width="38.66%" alt="Smart India Hackathon: ✅ Round 2. Destination content and images, Heritage Yatra styling and the README."></a><br><a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img align="top" src="./assets/generated/hackathons-tile-0.svg?v=aebd7049" width="34.11%" alt="IBM Bob 2.0 Hackathon: Participated. Integration contract, end-to-end testing and the README."></a><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-tile-1.svg?v=9c56fb10" width="31.77%" alt="Vivekananda Innovation Hackathon 2026: Participated. "></a><a href="https://github.com/TashStack-18/personal-gemini-journal"><img align="top" src="./assets/generated/hackathons-tile-2.svg?v=b3d5fd39" width="34.11%" alt="Build with APAC GDG Challenge: Project built. Built Gemini Journal on my own."></a>
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=4a292ba7" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=d9f32e0d" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=9f609dfd" width="100%" alt="233 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=49364a64" width="100%" alt="234 contributions in the last year">
 </p>
 
 <p align="center">
