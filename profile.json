@@ -27,9 +27,26 @@
     "label": "HACK IN THE HILLS 2026"
   },
   "about": [
-    "I'm Tashvi Adhlakha, a second-year B.Tech CSE student at Jain University, specialising in AI & ML, with a strong interest in AI, software development and creative problem-solving.",
-    "I enjoy building projects, participating in hackathons, exploring emerging technologies and turning ideas into practical solutions.",
-    "I also enjoy presentation design and visual communication, creating clear and engaging presentations that communicate ideas effectively."
+    [
+      "Studying",
+      "2nd-year B.Tech CSE (AI & ML), Jain University"
+    ],
+    [
+      "Focus",
+      "AI, software development, problem-solving"
+    ],
+    [
+      "Building",
+      "Projects, hackathons and emerging tech"
+    ],
+    [
+      "Solving",
+      "Turning ideas into practical solutions"
+    ],
+    [
+      "Presenting",
+      "Clear, engaging visual communication"
+    ]
   ],
   "icons": [
     [
@@ -161,7 +178,8 @@
     {
       "name": "Smart India Hackathon",
       "result": "✅ Qualified for Round 2",
-      "about": "Worked on an AI-driven tourism solution addressing travel discovery, safety and accessibility"
+      "about": "Worked on an AI-driven tourism solution addressing travel discovery, safety and accessibility",
+      "highlight": true
     },
     {
       "name": "IBM Bob 2.0 Hackathon",

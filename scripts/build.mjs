@@ -213,21 +213,12 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
 
 // ---- 2. about, with the framed portrait --------------------------
 {
-  // Wraps each paragraph so you can write freely in profile.json.
-  const wrap = (text, max = 76) => text.split(" ").reduce((lines, word) => {
-    const last = lines.at(-1);
-    if (last && (last + " " + word).length <= max) lines[lines.length - 1] = last + " " + word;
-    else lines.push(word);
-    return lines;
-  }, []);
-  let y = 84;
-  const items = me.about.map((paragraph, i) => {
-    const lines = wrap(paragraph);
-    const top = y;
-    y += lines.length * 22 + 14;
-    return fade(0.5 + i * 0.4, lines.map((l, n) => `<text x="30" y="${top + n * 22}" class="b" style="font-size:15px">${esc(l)}</text>`).join(""));
-  }).join("");
-  const h = Math.max(290, y + 6);
+  // Each point is [bold word, short line] in profile.json.
+  const items = me.about.map(([lead, text], i) => fade(0.5 + i * 0.3, `
+    <circle cx="37" cy="${87 + i * 40}" r="5" fill="url(#line)"/>
+    <text x="54" y="${92 + i * 40}" class="k" style="font-size:13px">${esc(lead.toUpperCase())}</text>
+    <text x="182" y="${92 + i * 40}" class="b" style="font-size:16px;font-weight:600">${esc(text)}</text>`)).join("");
+  const h = Math.max(290, 84 + me.about.length * 40 + 20);
 
   out.about = svg(900, h, `${panel(6, 6, 620, h - 20)}
     <text x="30" y="48" class="h">About me</text>
@@ -250,17 +241,13 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
 
 // ---- 3. AI tools, with code appearing beside the laptop ------------------------------------
 {
-  let x = 30;
-  let y = 76;
   const pills = me.tools.map((item, i) => {
-    const w = Math.round(item.length * 8 + 34);
-    if (x + w > 620) { x = 30; y += 46; }
-    const pill = fade(0.4 + i * 0.09, `<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" fill="url(#wash)" fill-opacity=".14" stroke="url(#line)"/>
-      <text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" class="b">${esc(item)}</text>`);
-    x += w + 12;
-    return pill;
+    const x = 30 + (i % 4) * 151;
+    const y = 74 + Math.floor(i / 4) * 62;
+    return fade(0.4 + i * 0.09, `<rect x="${x}" y="${y}" width="139" height="48" rx="14" fill="url(#wash)" fill-opacity=".14" stroke="url(#line)"/>
+      <text x="${x + 69.5}" y="${y + 29}" text-anchor="middle" class="b" style="font-weight:600">${esc(item)}</text>`);
   }).join("");
-  const h = Math.max(y + 68, 280);
+  const h = Math.max(214, 90 + Math.ceil(me.tools.length / 4) * 62);
 
   const href = png("laptop");
   const codeLines = [[0, 34, PINK], [8, 46, LILAC], [8, 28, "#ffc3e2"], [16, 36, LILAC], [0, 20, PINK]].map(([dx, w, color], i) =>
@@ -269,8 +256,8 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
     `<text class="rise" x="${x}" y="182" style="animation-delay:${delay}s;fill:${PINK};font-size:15px;font-weight:700">${t}</text>`).join("");
 
   out.stack = svg(900, h, `${panel(6, 6, 888, h - 12)}<text x="30" y="48" class="h">AI tools</text>${pills}
-    <g transform="translate(626 ${h - 247}) scale(1.2)"><g class="coding"><image width="200" height="200" href="${href}"/></g></g>
-    <g transform="translate(-16 -4)">
+    <g transform="translate(648 ${h - 208}) scale(1.01)"><g class="coding"><image width="200" height="200" href="${href}"/></g></g>
+    <g transform="translate(-6 -4)">
     <rect x="812" y="26" width="82" height="76" rx="9" fill="#1d1233" stroke="url(#line)" stroke-width="1.5"/>
     <circle cx="822" cy="35" r="2.5" fill="${PINK}"/><circle cx="830" cy="35" r="2.5" fill="${LILAC}"/>
     ${codeLines}<rect class="cursor" x="846" y="83" width="5" height="9" fill="#fff"/>
@@ -296,16 +283,24 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
     if (res.ok) writeFileSync("assets/raw/icons.svg", await res.text());
   } catch {}
   const strip = readFileSync("assets/raw/icons.svg").toString("base64");
+  // The strip holds every icon side by side, 56.25 apart and 48 wide; each row shows a slice of it.
   const natural = (me.icons.length * 300 - 44) * 0.1875;
-  const scale = Math.min(1.15, 836 / natural);
-  const width = natural * scale;
-  const left = (900 - width) / 2;
-  const labels = names.map((name, i) => fade(0.5 + i * 0.07,
-    `<text x="${left + (i * 56.25 + 24) * scale}" y="${70 + 48 * scale + 22}" text-anchor="middle" class="s" style="font-size:11px">${esc(name)}</text>`)).join("");
-  out.icons = svg(900, Math.round(70 + 48 * scale + 46), `${panel(6, 6, 888, Math.round(48 * scale + 98))}
-    <text x="30" y="46" class="h">Languages and tools</text>
-    <g class="in" style="animation-delay:.4s"><image x="${left}" y="70" width="${width}" height="${48 * scale}" href="data:image/svg+xml;base64,${strip}"/></g>${labels}`,
-    "Languages and tools: " + names.join(", "));
+  const perRow = Math.ceil(me.icons.length / 2);
+  const cell = 122;
+  const size = 68;
+  const rows = [me.icons.slice(0, perRow), me.icons.slice(perRow)];
+  const body = rows.map((row, r) => row.map((_, i) => {
+    const n = r * perRow + i;
+    const cx = 450 + (i - (row.length - 1) / 2) * cell;
+    const y = 72 + r * 112;
+    return fade(0.4 + n * 0.07, `<svg x="${cx - size / 2}" y="${y}" width="${size}" height="${size}" viewBox="${n * 56.25} 0 48 48"><use href="#strip"/></svg>
+      <text x="${cx}" y="${y + size + 24}" text-anchor="middle" class="b" style="font-size:17px;font-weight:600">${esc(names[n])}</text>`);
+  }).join("")).join("");
+  const h = 72 + rows.length * 112 + 12;
+  out.icons = svg(900, h, `${panel(6, 6, 888, h - 12)}
+    <text x="30" y="46" class="h">Languages and tools</text>${body}`,
+    "Languages and tools: " + names.join(", "),
+    `<defs><image id="strip" width="${natural}" height="48" href="data:image/svg+xml;base64,${strip}"/></defs>`);
 }
 
 // ---- 4. projects ------------------------------------------------------------
@@ -526,7 +521,7 @@ const badge = (href, label, message, color, logo) =>
 writeFileSync("README.md", [
   "<!-- This file is rebuilt automatically. Edit profile.json instead. -->\n",
   block("  " + pic("hero", `${me.name}: ${me.role}`)),
-  block("  " + pic("about", "About me: " + me.about.join(" "))),
+  block("  " + pic("about", "About me: " + me.about.map((point) => point.join(": ")).join("; "))),
   block("  " + pic("learning", "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "))),
   block("  " + pic("stack", "AI tools: " + me.tools.join(", "))),
   block("  " + pic("icons", "Languages and tools: " + me.icons.map((i) => i[1]).join(", "))),
