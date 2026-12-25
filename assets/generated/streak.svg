@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="239 total contributions, current streak 1, longest streak 4"><style>
+  text { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; fill: #f4edff; }
+  .h { font-size: 24px; font-weight: 800; fill: url(#ink); }
+  .b { font-size: 14px; }
+  .s { font-size: 12px; fill: #c5b4e3; }
+  .k { font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #ff6fb5; }
+  .in { animation: in .7s ease both; }
+  .once { animation: once .7s ease both; }
+  .draw { stroke-dasharray: 100; animation: draw 9s ease infinite both; }
+  .bob { animation: bob 3.6s ease-in-out infinite; }
+  .breathe { animation: breathe 3.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: translateY(4px); } }
+  .sway { animation: sway 2.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  .spark { animation: twinkle 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes once { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes draw { 0% { stroke-dashoffset: 100; } 18%, 100% { stroke-dashoffset: 0; } }
+  @keyframes bob { 50% { transform: translateY(-7px); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-color-scheme: light) {
+    text { fill: #2b1a47; } .s { fill: #6b5890; } .k { fill: #c2307c; }
+    .h { fill: url(#inkDark); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style><defs>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#b98cff"/><stop offset=".55" stop-color="#ff6fb5"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+  <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#d9c2ff"/><stop offset=".55" stop-color="#ff9fd0"/><stop offset="1" stop-color="#d9c2ff"/></linearGradient>
+  <linearGradient id="inkDark" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#d6338a"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#a970ff"/><stop offset=".55" stop-color="#ff5fae"/><stop offset="1" stop-color="#a970ff"/></linearGradient>
+</defs><style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } rect[fill="#1b1428"] { fill: #fff; } }</style>
+  <rect x="6" y="6" width="888" height="188" rx="16" fill="url(#wash)" fill-opacity=".07"/>
+  <rect x="6" y="6" width="888" height="188" rx="16" pathLength="100" fill="none" stroke="url(#line)" stroke-width="2" class="draw" style="animation-delay:0s"/>
+    <path d="M300 46V158M600 46V158" stroke="url(#wash)" stroke-opacity=".45" stroke-width="2"/>
+    <g class="in" style="animation-delay:0.30s">
+    <text x="153" y="96" text-anchor="middle" class="h" style="font-size:44px">239</text>
+    <text x="153" y="134" text-anchor="middle" class="b" style="font-weight:700">Total contributions</text>
+    <text x="153" y="158" text-anchor="middle" class="s">Oct 2025 - today</text></g>
+    <g class="in" style="animation-delay:0.70s">
+    <text x="747" y="96" text-anchor="middle" class="h" style="font-size:44px">4</text>
+    <text x="747" y="134" text-anchor="middle" class="b" style="font-weight:700">Longest streak</text>
+    <text x="747" y="158" text-anchor="middle" class="s">Sep 3 - Sep 6</text></g>
+    <g class="in" style="animation-delay:0.50s">
+      <circle cx="450" cy="86" r="48" fill="url(#wash)" fill-opacity=".14" stroke="url(#line)" stroke-width="5"/>
+      <rect x="434" y="24" width="32" height="28" rx="14" fill="#1b1428"/>
+      <text x="450" y="47" text-anchor="middle" style="font-size:24px">🔥</text>
+      <text x="450" y="102" text-anchor="middle" class="h" style="font-size:44px">1</text>
+      <text x="450" y="160" text-anchor="middle" class="cp" style="font-size:15px">Current streak</text>
+      <text x="450" y="180" text-anchor="middle" class="s">Dec 25</text></g>
+    <path class="spark" style="animation-delay:0.4s" fill="#ff6fb5" d="M40 26Q40 34 48 34Q40 34 40 42Q40 34 32 34Q40 34 40 26Z"/><path class="spark" style="animation-delay:1.6s" fill="#ff6fb5" d="M860 158Q860 166 868 166Q860 166 860 174Q860 166 852 166Q860 166 860 158Z"/></svg>
