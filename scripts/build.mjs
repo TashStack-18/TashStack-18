@@ -40,7 +40,27 @@ async function loadStats() {
     for (const { size, node } of repo.languages.edges) languages[node.name] = (languages[node.name] ?? 0) + size;
   }
   const cc = u.contributionsCollection;
+  // GitHub only answers one year at a time, so ask year by year since the account began
+  const history = new Map();
+  for (let from = new Date(u.createdAt); from < new Date(); from = new Date(from.getTime() + 365 * 864e5)) {
+    const to = new Date(Math.min(from.getTime() + 365 * 864e5 - 1000, Date.now()));
+    const part = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "User-Agent": "profile-builder" },
+      body: JSON.stringify({
+        query: `query($login: String!, $from: DateTime!, $to: DateTime!) { user(login: $login) {
+          contributionsCollection(from: $from, to: $to) { contributionCalendar {
+            weeks { contributionDays { date contributionCount } } } } } }`,
+        variables: { login: me.login, from: from.toISOString(), to: to.toISOString() },
+      }),
+    }).then((r) => r.json());
+    if (part.errors || !part.data) throw new Error(`GitHub API failed: ${JSON.stringify(part.errors ?? part)}`);
+    for (const w of part.data.user.contributionsCollection.contributionCalendar.weeks) {
+      for (const d of w.contributionDays) history.set(d.date, Math.max(d.contributionCount, history.get(d.date) ?? 0));
+    }
+  }
   return {
+    history: [...history].sort((a, b) => a[0].localeCompare(b[0])),
     createdAt: u.createdAt,
     followers: u.followers.totalCount,
     following: u.following.totalCount,
@@ -59,13 +79,20 @@ async function loadStats() {
 const stats = await loadStats();
 const days = stats.days;
 const total = days.reduce((n, d) => n + d[1], 0);
+const history = stats.history ?? days;
+const allTime = history.reduce((n, d) => n + d[1], 0);
 let run = 0;
 let best = 0;
-for (const [, c] of days) { run = c ? run + 1 : 0; best = Math.max(best, run); }
+let bestEnd = 0;
+history.forEach(([, c], i) => {
+  run = c ? run + 1 : 0;
+  if (run > best) { best = run; bestEnd = i; }
+});
 let current = 0;
-for (let i = days.length - 1; i >= 0; i--) {
-  if (days[i][1]) current++;
-  else if (i < days.length - 1) break; // today may still be empty
+let currentEnd = 0;
+for (let i = history.length - 1; i >= 0; i--) {
+  if (history[i][1]) { if (!current) currentEnd = i; current++; }
+  else if (i < history.length - 1) break; // today may still be empty
 }
 const activeDays = days.filter((d) => d[1]).length;
 const peak = Math.max(0, ...days.map((d) => d[1]));
@@ -472,6 +499,32 @@ const hackathonRows = [];
     <text x="30" y="430" class="s">Busiest day: ${peak} · Average on active days: ${(total / (activeDays || 1)).toFixed(1)}</text>`, `GitHub statistics for ${me.login}`);
 }
 
+// ---- 6b. streaks: total, current and longest ------------------------------
+{
+  const nice = (iso, year) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US",
+    { month: "short", day: year ? undefined : "numeric", year: year ? "numeric" : undefined, timeZone: "UTC" });
+  const range = (length, end) => !length ? "starts with the next commit"
+    : length === 1 ? nice(history[end][0]) : `${nice(history[end - length + 1][0])} - ${nice(history[end][0])}`;
+  const column = (x, value, label, dates, delay) => fade(delay, `
+    <text x="${x}" y="96" text-anchor="middle" class="h" style="font-size:44px">${value}</text>
+    <text x="${x}" y="134" text-anchor="middle" class="b" style="font-weight:700">${label}</text>
+    <text x="${x}" y="158" text-anchor="middle" class="s">${esc(dates)}</text>`);
+  out.streak = svg(900, 200, `${panel(6, 6, 888, 188)}
+    <path d="M300 46V158M600 46V158" stroke="url(#wash)" stroke-opacity=".45" stroke-width="2"/>
+    ${column(153, allTime.toLocaleString("en-US"), "Total contributions", `${nice(stats.createdAt.slice(0, 10), true)} - today`, 0.3)}
+    ${column(747, best, "Longest streak", range(best, bestEnd), 0.7)}
+    ${fade(0.5, `
+      <circle cx="450" cy="86" r="48" fill="url(#wash)" fill-opacity=".14" stroke="url(#line)" stroke-width="5"/>
+      <rect x="434" y="24" width="32" height="28" rx="14" fill="#1b1428"/>
+      <text x="450" y="47" text-anchor="middle" style="font-size:24px">\u{1F525}</text>
+      <text x="450" y="102" text-anchor="middle" class="h" style="font-size:44px">${current}</text>
+      <text x="450" y="160" text-anchor="middle" class="cp" style="font-size:15px">Current streak</text>
+      <text x="450" y="180" text-anchor="middle" class="s">${esc(range(current, currentEnd))}</text>`)}
+    ${sparkle(40, 34, 8, 0.4)}${sparkle(860, 166, 8, 1.6)}`,
+    `${allTime} total contributions, current streak ${current}, longest streak ${best}`,
+    `<style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } rect[fill="#1b1428"] { fill: #fff; } }</style>`);
+}
+
 // ---- 7. contribution maze ---------------------------------------------------
 {
   const P = 20;
@@ -616,6 +669,7 @@ writeFileSync("README.md", [
   block(hackathonRows.map((row) => row.map((p) =>
     `<a href="${attr(p.link || "https://github.com/" + me.login)}">${pic(p.name, p.alt, p.width + "%").replace("<img ", '<img align="top" ')}</a>`).join("")).join("<br>")),
   block("  " + pic("stats", "GitHub stats, languages and a 3D contribution calendar")),
+  block("  " + pic("streak", `${allTime} total contributions, current streak ${current}, longest streak ${best}`)),
   block("  " + pic("graph", `${total} contributions in the last year`)),
   block([badge(me.linkedin, "LinkedIn", me.name, "8B5CF6", "linkedin"), badge("mailto:" + me.email, "Email", me.email, "EC4899", "gmail")].join("\n")),
   block("  " + pic("footer", "Thanks for stopping by")),
