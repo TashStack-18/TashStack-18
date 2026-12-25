@@ -1,7 +1,7 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=4abac697" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=d1dff24a" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
@@ -24,13 +24,10 @@
   <a href="https://github.com/TashStack-18/Bayora_HIH2026"><img src="./assets/generated/project-bayora.svg?v=8bd77efc" width="49%" alt="Bayora (Team project): Shows that an AI red-team test was fair, with a receipt anyone can verify."></a>
   <a href="https://github.com/TashStack-18/SIH-main"><img src="./assets/generated/project-dishaara.svg?v=1444c62e" width="49%" alt="Dishaara (Team project): AI tourism platform for safer, smarter, more personal travel across India."></a>
   <a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img src="./assets/generated/project-changerehearsal.svg?v=78724d99" width="49%" alt="ChangeRehearsal (Team project): AI-assisted project exploring smarter software development workflows."></a>
-  <a href="https://github.com/TashStack-18/signforge"><img src="./assets/generated/project-signforge.svg?v=0e27eb60" width="49%" alt="SignForge (Team project): Builds training data for low-resource sign languages, right in the browser."></a>
-  <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg?v=595ce38b" width="49%" alt="mindtrack (Team project): A private, explainable mood journal with encrypted entries and gentle insights."></a>
-  <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg?v=34e5f7a7" width="49%" alt="MICRO OS (Personal project): A small operating system that schedules tasks, manages memory and runs programs."></a>
-  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=795a9726" width="49%" alt="Gemini Journal (Personal project): AI-powered personal journaling, built for the APAC GDG Challenge."></a>
-  <img src="./assets/generated/project-nexora.svg?v=2dbee194" width="49%" alt="Nexora (Personal project): Adaptive learning platform that personalises learning for students.">
-  <a href="https://github.com/TashStack-18/BooMode"><img src="./assets/generated/project-boomode.svg?v=870b55cb" width="49%" alt="BooMode (Personal project): A Halloween decoration extension for Chrome, made for a Turing Club audition."></a>
-  <a href="https://github.com/TashStack-18/Operating-Systems-Sem-3"><img src="./assets/generated/project-os-lab.svg?v=1b48a8b4" width="49%" alt="OS Lab (Personal project): My Semester 3 Operating Systems lab work at Jain University."></a>
+  <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg?v=5ce8e05b" width="49%" alt="mindtrack (Team project): A private, explainable mood journal with encrypted entries and gentle insights."></a>
+  <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg?v=129d1e84" width="49%" alt="MICRO OS (Personal project): A small operating system that schedules tasks, manages memory and runs programs."></a>
+  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=1d25ba81" width="49%" alt="Gemini Journal (Personal project): AI-powered personal journaling, built for the APAC GDG Challenge."></a>
+  <img src="./assets/generated/project-nexora.svg?v=7c75f287" width="49%" alt="Nexora (Personal project): Adaptive learning platform that personalises learning for students.">
 </p>
 
 <p align="center">
@@ -38,11 +35,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=76023243" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=28e85499" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=7ce8850e" width="100%" alt="230 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=470a63ac" width="100%" alt="231 contributions in the last year">
 </p>
 
 <p align="center">
