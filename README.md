@@ -1,7 +1,7 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=b4d98b99" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=015f7736" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
@@ -25,9 +25,8 @@
   <a href="https://github.com/TashStack-18/SIH-main"><img src="./assets/generated/project-dishaara.svg?v=1444c62e" width="49%" alt="Dishaara (Team project): AI tourism platform for safer, smarter, more personal travel across India."></a>
   <a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img src="./assets/generated/project-changerehearsal.svg?v=78724d99" width="49%" alt="ChangeRehearsal (Team project): AI-assisted project exploring smarter software development workflows."></a>
   <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg?v=5ce8e05b" width="49%" alt="mindtrack (Team project): A private, explainable mood journal with encrypted entries and gentle insights."></a>
-  <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg?v=129d1e84" width="49%" alt="MICRO OS (Personal project): A small operating system that schedules tasks, manages memory and runs programs."></a>
-  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=1d25ba81" width="49%" alt="Gemini Journal (Personal project): AI-powered personal journaling, built for the APAC GDG Challenge."></a>
-  <img src="./assets/generated/project-nexora.svg?v=7c75f287" width="49%" alt="Nexora (Personal project): Adaptive learning platform that personalises learning for students.">
+  <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=d642faf7" width="49%" alt="Gemini Journal (Personal project): AI-powered personal journaling, built for the APAC GDG Challenge."></a>
+  <img src="./assets/generated/project-nexora.svg?v=00c3ab59" width="49%" alt="Nexora (Personal project): Adaptive learning platform that personalises learning for students.">
 </p>
 
 <p align="center">
@@ -35,11 +34,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=abab267e" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=4a292ba7" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=9520149e" width="100%" alt="232 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=9f609dfd" width="100%" alt="233 contributions in the last year">
 </p>
 
 <p align="center">
