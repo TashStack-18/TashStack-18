@@ -29,27 +29,23 @@
   "about": [
     [
       "🧠",
-      "Second-year **B.Tech CSE (AI & ML)** student at Jain University"
+      "**AI & ML** undergrad at Jain University, year two"
     ],
     [
-      "🤖",
-      "Currently **exploring AI and ML**"
+      "🔭",
+      "**Exploring AI and ML**, from LLMs to AI agents"
     ],
     [
-      "💡",
-      "Into AI, software development and **creative problem-solving**"
+      "⚙️",
+      "Built a tiny **operating system in Rust** that runs on RISC-V"
     ],
     [
-      "🚀",
-      "I love **building projects** and joining **hackathons**"
-    ],
-    [
-      "✨",
-      "Exploring new tech and turning **ideas into practical solutions**"
+      "🏆",
+      "Took 🥉 at **Hack in the Hills 2026** out of 16,000+"
     ],
     [
       "🎨",
-      "**Presentation design** that gets ideas across clearly"
+      "I turn ideas into **sharp, clear presentations**"
     ]
   ],
   "icons": [
@@ -196,5 +192,5 @@
       ]
     }
   ],
-  "cycle": "LEARN → BUILD → IMPROVE → SHIP"
+  "line": "Curious enough to start. Stubborn enough to finish."
 }

@@ -235,11 +235,10 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
       `<text x="62" y="${top + n * 23}" class="b" style="font-size:16.5px">${line.map((w, k) =>
         `<tspan${w.bold ? ' class="cp"' : ""}>${k && !w.glue ? " " : ""}${esc(w.word)}</tspan>`).join("")}</text>`).join(""));
   }).join("");
-  const chainY = y - 4;
-  const items = points + fade(2.4, `<rect x="28" y="${chainY}" width="${me.cycle.length * 8.6 + 26}" height="30" rx="9" fill="url(#wash)" fill-opacity=".18" stroke="url(#line)"/>
-    <text x="41" y="${chainY + 20}" class="b" style="font-family:Consolas,monospace;font-size:14px;font-weight:700">${esc(me.cycle)}</text>
-    <text x="${me.cycle.length * 8.6 + 64}" y="${chainY + 20}" class="s" style="font-style:italic;font-size:14px">…repeat.</text>`);
-  const h = Math.max(300, chainY + 58);
+  const quoteY = y - 6;
+  const items = points + fade(2.4, `<rect x="30" y="${quoteY}" width="4" height="28" rx="2" fill="url(#wash)"/>
+    <text x="46" y="${quoteY + 20}" class="h" style="font-size:18px;font-style:italic">${esc(me.line)}</text>`);
+  const h = Math.max(300, quoteY + 56);
 
   out.about = svg(900, h, `${panel(6, 6, 888, h - 12)}
     <text x="30" y="48" class="h">About me</text>
@@ -250,24 +249,26 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
 // ---- 2b. currently learning -------------------------------------------------
 {
   const rows = Math.max(...me.learning.map((c) => c.items.length));
-  const h = 118 + rows * 40;
+  const h = 124 + rows * 34;
   const columns = me.learning.map((column, c) => {
-    const x = 30 + c * 432;
-    return `<text x="${x + 204}" y="84" text-anchor="middle" class="k">${esc(column.title.toUpperCase())}</text>` +
-      column.items.map((item, i) => fade(0.5 + (i + c) * 0.18, `<rect x="${x}" y="${100 + i * 40}" width="408" height="32" rx="10" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".55"/>
-        <text x="${x + 204}" y="${121 + i * 40}" text-anchor="middle" class="b">${esc(item)}</text>`)).join("");
+    const mid = 234 + c * 432;
+    return `<rect x="${mid - 140}" y="66" width="280" height="30" rx="15" fill="url(#wash)" fill-opacity=".9"/>
+      <text x="${mid}" y="86" text-anchor="middle" class="w">${esc(column.title.toUpperCase())}</text>` +
+      column.items.map((item, i) => fade(0.5 + (i + c) * 0.18, `<rect x="${mid - 140}" y="${106 + i * 34}" width="280" height="26" rx="13" fill="url(#wash)" fill-opacity=".10" stroke="url(#line)" stroke-opacity=".55"/>
+        <text x="${mid}" y="${124 + i * 34}" text-anchor="middle" class="b" style="font-size:13px">${esc(item)}</text>`)).join("");
   }).join("");
   out.learning = svg(900, h, `${panel(6, 6, 888, h - 12)}<text x="30" y="46" class="h">Currently learning</text>${columns}`,
-    "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "));
+    "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "),
+    `<style>.w { fill: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; }</style>`);
 }
 
 // ---- 3. AI tools, with code appearing beside the laptop ------------------------------------
 {
   const pills = me.tools.map((item, i) => {
     const x = 30 + (i % 4) * 151;
-    const y = 74 + Math.floor(i / 4) * 62;
-    return fade(0.4 + i * 0.09, `<rect x="${x}" y="${y}" width="139" height="48" rx="14" fill="url(#wash)" fill-opacity=".14" stroke="url(#line)"/>
-      <text x="${x + 69.5}" y="${y + 29}" text-anchor="middle" class="b" style="font-weight:600">${esc(item)}</text>`);
+    const y = 84 + Math.floor(i / 4) * 52;
+    return fade(0.4 + i * 0.09, `<rect x="${x}" y="${y}" width="139" height="38" rx="19" fill="url(#wash)" fill-opacity=".14" stroke="url(#line)"/>
+      <text x="${x + 69.5}" y="${y + 24}" text-anchor="middle" class="b" style="font-weight:600;font-size:13px">${esc(item)}</text>`);
   }).join("");
   const h = Math.max(214, 90 + Math.ceil(me.tools.length / 4) * 62);
 
@@ -309,12 +310,12 @@ const portraitDefs = `<style>@keyframes orbit { to { stroke-dashoffset: -100; } 
   const natural = (me.icons.length * 300 - 44) * 0.1875;
   const body = me.icons.map((_, i) => {
     const x = 30 + (i % 4) * 214;
-    const y = 68 + Math.floor(i / 4) * 100;
-    return fade(0.4 + i * 0.08, `<rect x="${x}" y="${y}" width="198" height="86" rx="16" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".7"/>
-      <svg x="${x + 14}" y="${y + 15}" width="56" height="56" viewBox="${i * 56.25} 0 48 48"><use href="#strip"/></svg>
-      <text x="${x + 82}" y="${y + 50}" class="b" style="font-size:18px;font-weight:700">${esc(names[i])}</text>`);
+    const y = 66 + Math.floor(i / 4) * 60;
+    return fade(0.4 + i * 0.08, `<rect x="${x}" y="${y}" width="198" height="48" rx="14" fill="url(#wash)" fill-opacity=".13" stroke="url(#line)" stroke-opacity=".7"/>
+      <svg x="${x + 12}" y="${y + 8}" width="32" height="32" viewBox="${i * 56.25} 0 48 48"><use href="#strip"/></svg>
+      <text x="${x + 56}" y="${y + 30}" class="b" style="font-size:16px;font-weight:700">${esc(names[i])}</text>`);
   }).join("");
-  const h = 74 + Math.ceil(me.icons.length / 4) * 100;
+  const h = 72 + Math.ceil(me.icons.length / 4) * 60;
   out.icons = svg(900, h, `${panel(6, 6, 888, h - 12)}
     <text x="30" y="46" class="h">Languages</text>${body}`,
     "Languages: " + names.join(", "),
@@ -539,7 +540,7 @@ const badge = (href, label, message, color, logo) =>
 writeFileSync("README.md", [
   "<!-- This file is rebuilt automatically. Edit profile.json instead. -->\n",
   block("  " + pic("hero", `${me.name}: ${me.role}`)),
-  block("  " + pic("about", "About me: " + me.about.map((point) => point[1].replaceAll("**", "")).join(". "))),
+  block("  " + pic("about", "About me: " + me.about.map((point) => point[1].replaceAll("**", "")).join(". ") + ". " + me.line)),
   block("  " + pic("learning", "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "))),
   block("  " + pic("stack", "AI tools: " + me.tools.join(", "))),
   block("  " + pic("icons", "Languages: " + me.icons.map((i) => i[1]).join(", "))),

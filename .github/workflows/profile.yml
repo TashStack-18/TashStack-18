@@ -22,11 +22,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Commit as Tashvi so it counts on the graph
+      - name: Log today's run as Tashvi so it counts on the graph
         run: |
           git config user.name "Tashvi Adhlakha"
           git config user.email "236082888+TashStack-18@users.noreply.github.com"
-          git add -A assets/generated assets/raw/icons.svg README.md daily-bot/log.md
-          git diff --cached --quiet && exit 0
-          git commit -m "Daily bot: update for $(TZ=Asia/Kolkata date +%F)"
+          git add daily-bot/log.md
+          git diff --cached --quiet || git commit -m "Daily bot: log for $(TZ=Asia/Kolkata date +%F)"
+
+      - name: Publish the cards as github-actions[bot]
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/generated assets/raw/icons.svg README.md
+          git commit --allow-empty -m "Update README cards"
           git push
