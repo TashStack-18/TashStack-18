@@ -1,7 +1,7 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=ee39317b" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=efacd761" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
@@ -34,11 +34,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=a4064d62" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=7dbbf97d" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=a01ce09c" width="100%" alt="237 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=ca66db72" width="100%" alt="238 contributions in the last year">
 </p>
 
 <p align="center">
