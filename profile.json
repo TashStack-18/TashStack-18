@@ -27,10 +27,10 @@
     "label": "HACK IN THE HILLS 2026"
   },
   "about": [
-    "I'm a **second-year CSE (AI & ML) student** at Jain University who likes turning ideas into things people can actually use.",
-    "Right now I'm **exploring AI and ML**, from **generative AI and LLMs** to agentic AI, alongside **full-stack development**.",
-    "I learn by making: a **private mood journal**, an **AI tourism platform**, and hackathon builds like **Bayora**.",
-    "Away from the code, I enjoy **hackathons** and **presentation design** that makes complex ideas click."
+    "I'm a **second-year CSE (AI & ML) student at Jain University** who enjoys turning rough ideas into software people can actually use.",
+    "I'm exploring **AI, LLMs, agentic AI and full-stack development**, and I like to understand **why something works**, not just get it running.",
+    "Building is how I learn: a **private mood journal**, an **AI tourism and safety platform**, and **Bayora**, which took 🥉 at **Hack in the Hills 2026**. Beyond class I love **hackathons** and **presentation design**.",
+    "Currently **open to AI/ML and software internships**, where I can work on real products and keep learning by doing."
   ],
   "icons": [
     [
@@ -88,7 +88,7 @@
     {
       "title": "Dishaara",
       "tag": "AI · Tourism · Safety",
-      "link": "",
+      "link": "https://github.com/TashStack-18/SIH-main",
       "lines": [
         "AI tourism platform for safer, smarter,",
         "more personal travel across India."
@@ -129,7 +129,8 @@
       "focus": "AI · Security",
       "result": "🥉 3rd place",
       "note": "out of 16,000+",
-      "highlight": true
+      "highlight": true,
+      "link": "https://github.com/TashStack-18/Bayora_HIH2026"
     },
     {
       "name": "Smart India Hackathon",
@@ -137,13 +138,15 @@
       "focus": "AI · Tourism",
       "result": "✅ Round 2",
       "note": "qualified",
-      "highlight": true
+      "highlight": true,
+      "link": "https://github.com/TashStack-18/SIH-main"
     },
     {
       "name": "IBM Bob 2.0 Hackathon",
       "project": "ChangeRehearsal",
       "focus": "AI · Dev tools",
-      "result": "Participated"
+      "result": "Participated",
+      "link": "https://github.com/TashStack-18/CHANGE---REHEARSAL"
     },
     {
       "name": "Vivekananda Innovation Hackathon 2026",
@@ -155,7 +158,8 @@
       "name": "Build with APAC GDG Challenge",
       "project": "Gemini Journal",
       "focus": "Gemini · Gen AI",
-      "result": "Project built"
+      "result": "Project built",
+      "link": "https://github.com/TashStack-18/personal-gemini-journal"
     }
   ],
   "learning": [
@@ -206,7 +210,8 @@
         "Gemini",
         "Claude",
         "Perplexity",
-        "Antigravity IDE"
+        "Antigravity IDE",
+        "Codex"
       ]
     ],
     [

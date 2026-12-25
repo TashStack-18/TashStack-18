@@ -1,7 +1,7 @@
 // Builds every animated picture on the profile into assets/generated/.
 //   In GitHub Actions: reads live stats using GITHUB_TOKEN.
 //   On your computer:  node scripts/preview-stats.mjs && node scripts/build.mjs --stats stats.json
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 // Your text, projects and hackathons live in profile.json. Edit that file, not this one.
@@ -109,8 +109,8 @@ const defs = `<defs>
   ${grad("wash", "#a970ff", "#ff5fae", "#a970ff")}
 </defs>`;
 
-const svg = (w, h, body, label, extra = "") =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${style}${defs}${extra}${body}</svg>\n`;
+const svg = (w, h, body, label, extra = "", x = 0, y = 0) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${esc(label)}">${style}${defs}${extra}${body}</svg>\n`;
 
 const panel = (x, y, w, h, delay = 0) => `
   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="url(#wash)" fill-opacity=".07"/>
@@ -334,6 +334,9 @@ me.projects.forEach((p, i) => {
 });
 
 // ---- 5. hackathons: the wins on show, the rest as small tiles --------------
+// GitHub can't put links inside a picture, so the card is cut into pieces that sit
+// edge to edge. Each entry's "link" in profile.json is what its piece opens.
+const hackathonRows = [];
 // Each entry in profile.json: name, project, focus, result, note, highlight (true = large card).
 {
   const wins = me.hackathons.filter((x) => x.highlight);
@@ -352,7 +355,7 @@ me.projects.forEach((p, i) => {
       <text x="${x + 18}" y="180" class="b" style="font-size:17px;font-weight:800">${esc(item.name)}</text>
       <text x="${x + 18}" y="208" class="cp" style="font-size:14px">${esc(tag(item))}</text>
       ${sparkle(x + wide - 22, 90, 8, i * 0.9)}`);
-  }).join("");
+  });
   const small = others.map((item, i) => {
     const x = 30 + (i % 3) * 285;
     const y = 248 + Math.floor(i / 3) * 112;
@@ -367,13 +370,31 @@ me.projects.forEach((p, i) => {
       ${lines.map((line, n) => `<text x="${x + 18}" y="${y + 26 + n * 18}" class="b" style="font-weight:700">${esc(line)}</text>`).join("")}
       <text x="${x + 18}" y="${y + 68}" class="cp" style="font-size:12px">${esc(tag(item))}</text>
       <text x="${x + 18}" y="${y + 87}" class="s" style="font-size:12px">${esc(item.result)}</text>`);
-  }).join("");
-  const h = 264 + Math.ceil(others.length / 3) * 112 - 4;
-  out.hackathons = svg(900, h, `${panel(6, 6, 888, h - 12)}
-    <text x="30" y="46" class="h">Hackathons and experiences</text>
-    ${hover("trophy", 18, 46, 196)}
-    ${big}${small}`, "Hackathons: " + me.hackathons.map((x) => x.name).join(", "),
-    `<style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } }</style>`);
+  });
+  const rowCount = Math.ceil(others.length / 3);
+  const h = 264 + rowCount * 112 - 4;
+  const style = `<style>.cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } }</style>`;
+  // one piece: the whole card's frame, plus only what falls inside this window
+  const piece = (name, x, y, w, ph, body, alt, link) => {
+    out[name] = svg(w, ph, panel(6, 6, 888, h - 12) + body, alt, style, x, y);
+    return { name, alt, link, width: Math.floor((w / 900) * 10000) / 100 };
+  };
+  const title = `<text x="30" y="46" class="h">Hackathons and experiences</text>`;
+  hackathonRows.push([piece("hackathons-title", 0, 0, 900, 58, title, "Hackathons and experiences")]);
+  const edges = [217, ...wins.slice(1).map((_, i) => Math.round(224 + (i + 1) * (wide + 14) - 7)), 900];
+  hackathonRows.push([
+    piece("hackathons-trophy", 0, 58, 217, 182, hover("trophy", 18, 46, 196), ""),
+    ...wins.map((item, i) => piece(`hackathons-win-${i}`, edges[i], 58, edges[i + 1] - edges[i], 182, big[i], `${item.name}: ${item.result}`, item.link)),
+  ]);
+  const cuts = [0, 307, 593, 900];
+  for (let r = 0; r < rowCount; r++) {
+    const top = 240 + r * 112;
+    hackathonRows.push([0, 1, 2].map((c) => {
+      const item = others[r * 3 + c];
+      return piece(`hackathons-tile-${r * 3 + c}`, cuts[c], top, cuts[c + 1] - cuts[c], r === rowCount - 1 ? h - top : 112,
+        item ? small[r * 3 + c] : "", item ? `${item.name}: ${item.result}` : "", item?.link);
+    }));
+  }
 }
 
 // ---- 6. stats ---------------------------------------------------------------
@@ -494,10 +515,10 @@ me.projects.forEach((p, i) => {
   for (const [i, n] of count) {
     const x = X0 + Math.floor(i / 7) * P;
     const y = Y0 + (i % 7) * P;
-    cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="url(#wall)" fill-opacity=".13"/>`;
+    cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="${LILAC}" fill-opacity=".09"/>`;
     if (!n) continue;
-    const strength = n < 3 ? ".72" : n < 6 ? ".84" : n < 10 ? ".93" : "1";
-    cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="url(#wash)" fill-opacity="${strength}" stroke="#ffd1f0" stroke-opacity=".55"/>`;
+    const fill = n < 3 ? "#56308a" : n < 6 ? "#8b52c9" : n < 10 ? "#c864c4" : "#ff6fb5";
+    cells += `<rect x="${x}" y="${y}" width="18" height="18" rx="4" fill="${fill}" fill-opacity=".88"/>`;
   }
 
   const lines = walls.map(([r, a, b]) => `M${X0 + a * P - 1} ${Y0 + r * P - 1}H${X0 + b * P - 1}`).join("") +
@@ -557,6 +578,8 @@ out.footer = svg(900, 210, `${panel(6, 20, 888, 184)}
 rmSync("assets/generated", { recursive: true, force: true });
 mkdirSync("assets/generated", { recursive: true });
 for (const [name, content] of Object.entries(out)) writeFileSync(`assets/generated/${name}.svg`, content);
+// clear out pictures that are no longer made
+for (const file of readdirSync("assets/generated")) if (!out[file.replace(/\.svg$/, "")]) rmSync(`assets/generated/${file}`);
 console.log(`${Object.keys(out).length} pictures written; ${total} contributions, streak ${current}, best ${best}`);
 
 const attr = (t) => esc(t).replace(/"/g, "&quot;");
@@ -576,7 +599,8 @@ writeFileSync("README.md", [
     const image = pic(`project-${slug(p.title)}`, `${p.title}: ${p.lines.join(" ")}`, "49%");
     return p.link ? `  <a href="${attr(p.link)}">${image}</a>` : "  " + image;
   }).join("\n")),
-  block("  " + pic("hackathons", "Hackathons: " + me.hackathons.map((h) => h.result ? `${h.name} (${h.result})` : h.name).join(", "))),
+  block(hackathonRows.map((row) => row.map((p) =>
+    `<a href="${attr(p.link || "https://github.com/" + me.login)}">${pic(p.name, p.alt, p.width + "%").replace("<img ", '<img align="top" ')}</a>`).join("")).join("<br>")),
   block("  " + pic("stats", "GitHub stats, languages and a 3D contribution calendar")),
   block("  " + pic("graph", `${total} contributions in the last year`)),
   block([badge(me.linkedin, "LinkedIn", me.name, "8B5CF6", "linkedin"), badge("mailto:" + me.email, "Email", me.email, "EC4899", "gmail")].join("\n")),
