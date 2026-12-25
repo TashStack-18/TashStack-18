@@ -36,7 +36,7 @@
     <text x="30" y="48" class="h">GitHub stats</text>
     <text x="870" y="46" text-anchor="end" class="s">updated 2026-12-25</text>
     <text x="30" y="84" class="k">ACTIVITY</text><g class="in" style="animation-delay:0.40s"><circle cx="34" cy="108" r="3.5" fill="url(#line)"/>
-      <text x="48" y="113" class="b">220 commits this year</text></g><g class="in" style="animation-delay:0.52s"><circle cx="34" cy="133" r="3.5" fill="url(#line)"/>
+      <text x="48" y="113" class="b">187 commits this year</text></g><g class="in" style="animation-delay:0.52s"><circle cx="34" cy="133" r="3.5" fill="url(#line)"/>
       <text x="48" y="138" class="b">10 pull requests</text></g><g class="in" style="animation-delay:0.64s"><circle cx="34" cy="158" r="3.5" fill="url(#line)"/>
       <text x="48" y="163" class="b">0 issues</text></g><g class="in" style="animation-delay:0.76s"><circle cx="34" cy="183" r="3.5" fill="url(#line)"/>
       <text x="48" y="188" class="b">Joined Oct 2025</text></g><text x="330" y="84" class="k">COMMUNITY</text><g class="in" style="animation-delay:0.60s"><circle cx="334" cy="108" r="3.5" fill="url(#line)"/>
@@ -50,17 +50,17 @@
       <text x="648" y="188" class="b">Best streak: 4 days</text></g>
     <path d="M30 218H870" stroke="url(#wash)" stroke-opacity=".5"/>
     <text x="30" y="246" class="k">MOST USED LANGUAGES</text>
-    <clipPath id="bar"><rect x="30" y="262" width="390" height="12" rx="6"/></clipPath><g clip-path="url(#bar)"><rect x="30.0" y="262" width="182.3" height="12" fill="#a56bff"/><rect x="212.3" y="262" width="89.6" height="12" fill="#ff5fae"/><rect x="301.9" y="262" width="44.1" height="12" fill="#d3b3ff"/><rect x="346.0" y="262" width="30.8" height="12" fill="#ffa6d2"/><rect x="376.8" y="262" width="22.9" height="12" fill="#7c4dd6"/><rect x="399.7" y="262" width="12.5" height="12" fill="#d63d8f"/></g><g class="in" style="animation-delay:1.00s"><circle cx="35" cy="296" r="5" fill="#a56bff"/>
+    <clipPath id="bar"><rect x="30" y="262" width="390" height="12" rx="6"/></clipPath><g clip-path="url(#bar)"><rect x="30.0" y="262" width="181.3" height="12" fill="#a56bff"/><rect x="211.3" y="262" width="91.3" height="12" fill="#ff5fae"/><rect x="302.6" y="262" width="43.8" height="12" fill="#d3b3ff"/><rect x="346.4" y="262" width="30.7" height="12" fill="#ffa6d2"/><rect x="377.1" y="262" width="22.8" height="12" fill="#7c4dd6"/><rect x="399.8" y="262" width="12.4" height="12" fill="#d63d8f"/></g><g class="in" style="animation-delay:1.00s"><circle cx="35" cy="296" r="5" fill="#a56bff"/>
       <text x="48" y="300" class="b">TypeScript</text>
-      <text x="210" y="300" text-anchor="end" class="s">46.7%</text></g><g class="in" style="animation-delay:1.10s"><circle cx="235" cy="296" r="5" fill="#ff5fae"/>
+      <text x="210" y="300" text-anchor="end" class="s">46.5%</text></g><g class="in" style="animation-delay:1.10s"><circle cx="235" cy="296" r="5" fill="#ff5fae"/>
       <text x="248" y="300" class="b">JavaScript</text>
-      <text x="410" y="300" text-anchor="end" class="s">23.0%</text></g><g class="in" style="animation-delay:1.20s"><circle cx="35" cy="322" r="5" fill="#d3b3ff"/>
+      <text x="410" y="300" text-anchor="end" class="s">23.4%</text></g><g class="in" style="animation-delay:1.20s"><circle cx="35" cy="322" r="5" fill="#d3b3ff"/>
       <text x="48" y="326" class="b">Python</text>
-      <text x="210" y="326" text-anchor="end" class="s">11.3%</text></g><g class="in" style="animation-delay:1.30s"><circle cx="235" cy="322" r="5" fill="#ffa6d2"/>
+      <text x="210" y="326" text-anchor="end" class="s">11.2%</text></g><g class="in" style="animation-delay:1.30s"><circle cx="235" cy="322" r="5" fill="#ffa6d2"/>
       <text x="248" y="326" class="b">Rust</text>
       <text x="410" y="326" text-anchor="end" class="s">7.9%</text></g><g class="in" style="animation-delay:1.40s"><circle cx="35" cy="348" r="5" fill="#7c4dd6"/>
       <text x="48" y="352" class="b">CSS</text>
-      <text x="210" y="352" text-anchor="end" class="s">5.9%</text></g><g class="in" style="animation-delay:1.50s"><circle cx="235" cy="348" r="5" fill="#d63d8f"/>
+      <text x="210" y="352" text-anchor="end" class="s">5.8%</text></g><g class="in" style="animation-delay:1.50s"><circle cx="235" cy="348" r="5" fill="#d63d8f"/>
       <text x="248" y="352" class="b">HTML</text>
       <text x="410" y="352" text-anchor="end" class="s">3.2%</text></g>
     <text x="870" y="246" text-anchor="end" class="k">CONTRIBUTIONS IN 3D</text>
