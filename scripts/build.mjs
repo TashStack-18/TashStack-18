@@ -329,7 +329,9 @@ me.projects.forEach((p, i) => {
   out[`project-${slug(p.title)}`] = svg(440, 150, `${panel(4, 4, 432, 142, i * 0.15)}
     ${fade(0.3 + i * 0.15, `<text x="24" y="42" class="h" style="font-size:20px">${esc(p.title)}</text>
     ${p.lines.map((l, n) => `<text x="24" y="${72 + n * 20}" class="b">${esc(l)}</text>`).join("")}
-    <circle cx="29" cy="123" r="5" fill="url(#line)"/><text x="42" y="127" class="s">${esc(p.tag)}</text>`)}
+    <circle cx="29" cy="123" r="5" fill="url(#line)"/><text x="42" y="127" class="s">${esc(p.tag)}</text>
+    ${p.type ? `<rect x="330" y="110" width="88" height="25" rx="12.5" fill="url(#wash)" fill-opacity=".3" stroke="url(#line)" stroke-width="1.5"/>
+    <text x="374" y="127" text-anchor="middle" class="b" style="font-size:12px;font-weight:700">${esc(p.type)}</text>` : ""}`)}
     ${sparkle(408, 30, 8, i * 0.5)}`, `${p.title}: ${p.lines.join(" ")}`);
 });
 
@@ -596,7 +598,7 @@ writeFileSync("README.md", [
   block("  " + pic("learning", "Currently learning: " + me.learning.flatMap((c) => c.items).join(", "))),
   block("  " + pic("stack", "Tech stack: " + me.stack.map(([kind, items]) => `${kind}: ${items.join(", ")}`).join(". "))),
   block(me.projects.map((p) => {
-    const image = pic(`project-${slug(p.title)}`, `${p.title}: ${p.lines.join(" ")}`, "49%");
+    const image = pic(`project-${slug(p.title)}`, `${p.title}${p.type ? ` (${p.type} project)` : ""}: ${p.lines.join(" ")}`, "49%");
     return p.link ? `  <a href="${attr(p.link)}">${image}</a>` : "  " + image;
   }).join("\n")),
   block(hackathonRows.map((row) => row.map((p) =>
