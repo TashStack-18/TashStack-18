@@ -237,7 +237,6 @@
       "Cloud & data",
       [
         "Firebase",
-        "Firestore",
         "Google Cloud"
       ]
     ],
