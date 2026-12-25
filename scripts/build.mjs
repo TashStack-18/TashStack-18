@@ -81,7 +81,7 @@ const style = `<style>
   .b { font-size: 14px; }
   .s { font-size: 12px; fill: #c5b4e3; }
   .k { font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: ${PINK}; }
-  .in { animation: in 9s ease infinite both; }
+  .in { animation: in .7s ease both; }
   .once { animation: once .7s ease both; }
   .draw { stroke-dasharray: 100; animation: draw 9s ease infinite both; }
   .bob { animation: bob 3.6s ease-in-out infinite; }
@@ -89,7 +89,7 @@ const style = `<style>
   @keyframes breathe { 50% { transform: translateY(4px); } }
   .sway { animation: sway 2.4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
   .spark { animation: twinkle 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-  @keyframes in { 0%, 100% { opacity: 0; transform: translateY(16px); } 9%, 95% { opacity: 1; transform: translateY(0); } }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
   @keyframes once { from { opacity: 0; transform: translateY(10px); } }
   @keyframes draw { 0% { stroke-dashoffset: 100; } 18%, 100% { stroke-dashoffset: 0; } }
   @keyframes bob { 50% { transform: translateY(-7px); } }
