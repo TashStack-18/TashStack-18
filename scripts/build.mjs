@@ -332,18 +332,41 @@ me.projects.forEach((p, i) => {
     ${sparkle(408, 30, 8, i * 0.5)}`, `${p.title}: ${p.lines.join(" ")}`);
 });
 
-// ---- 5. hackathons ----------------------------------------------------------
+// ---- 5. hackathons, as a table ----------------------------------------------
+// Each entry in profile.json: name, project, focus, result, note (small line under the result), highlight.
 {
-  const h = Math.max(344, 84 + me.hackathons.length * 60);
-  const rows = me.hackathons.map((item, i) => fade(0.5 + i * 0.3, `
-    <rect x="228" y="${66 + i * 60}" width="654" height="52" rx="12" fill="url(#wash)" fill-opacity="${item.highlight ? ".3" : ".11"}"${item.highlight ? ' stroke="url(#line)" stroke-width="2"' : ""}/>
-    <text x="242" y="${88 + i * 60}" class="b" style="font-weight:700">${esc(item.name)}</text>
-    ${item.result ? `<text x="870" y="${88 + i * 60}" text-anchor="end" class="k" style="letter-spacing:0">${esc(item.result)}</text>` : ""}
-    <text x="242" y="${108 + i * 60}" class="s">${esc(item.about)}</text>`)).join("");
+  const h = 120 + me.hackathons.length * 60;
+  const columns = [["EVENT", 180, 224], ["PROJECT", 404, 142], ["FOCUS", 546, 144], ["RESULT", 690, 192]];
+  const head = `<rect x="180" y="62" width="702" height="30" rx="15" fill="url(#wash)" fill-opacity=".9"/>` +
+    columns.map(([label, x, w]) => `<text x="${x + w / 2}" y="82" text-anchor="middle" class="w">${label}</text>`).join("");
+  // one or two centred lines in a cell
+  const cell = (x, w, y, text, cls, extra = "") => {
+    const lines = [""];
+    for (const word of String(text).split(" ")) {
+      if (lines.at(-1) && (lines.at(-1) + " " + word).length > 23) lines.push(word);
+      else lines[lines.length - 1] += (lines.at(-1) ? " " : "") + word;
+    }
+    return lines.map((line, n) =>
+      `<text x="${x + w / 2}" y="${y + 31 - (lines.length - 1) * 9 + n * 18}" text-anchor="middle" class="${cls}" style="${extra}">${esc(line)}</text>`).join("");
+  };
+  const rows = me.hackathons.map((item, i) => {
+    const y = 100 + i * 60;
+    const result = item.note
+      ? cell(690, 192, y - 9, item.result, "k", "letter-spacing:0;font-size:14px;font-weight:800") + cell(690, 192, y + 10, item.note, "s", "font-size:12px")
+      : cell(690, 192, y, item.result, "s", "font-size:13px");
+    return fade(0.5 + i * 0.25, `
+      <rect x="180" y="${y}" width="702" height="52" rx="12" fill="url(#wash)" fill-opacity="${item.highlight ? ".26" : ".08"}" stroke="url(#line)" stroke-opacity="${item.highlight ? "1" : ".35"}" stroke-width="${item.highlight ? 2 : 1}"/>
+      <path d="M404 ${y + 10}v32M546 ${y + 10}v32M690 ${y + 10}v32" stroke="url(#wash)" stroke-opacity=".45"/>
+      ${cell(180, 224, y, item.name, "b", "font-weight:700")}
+      ${cell(404, 142, y, item.project || "—", "cp")}
+      ${cell(546, 144, y, item.focus, "s", "font-size:12px")}
+      ${result}`);
+  }).join("");
   out.hackathons = svg(900, h, `${panel(6, 6, 888, h - 14)}
-    <text x="228" y="46" class="h">Hackathons and experiences</text>${rows}
-    ${hover("trophy", 12, (h - 206) / 2, 206)}
-    ${sparkle(40, 60, 10, 0)}${sparkle(200, 90, 7, 1.2)}`, "Hackathons: " + me.hackathons.map((x) => x.name).join(", "));
+    <text x="30" y="46" class="h">Hackathons and experiences</text>${head}${rows}
+    ${hover("trophy", 12, (h - 160) / 2 + 20, 160)}
+    ${sparkle(34, 96, 9, 0)}${sparkle(150, 122, 7, 1.2)}`, "Hackathons: " + me.hackathons.map((x) => x.name).join(", "),
+    `<style>.w { fill: #fff; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; } .cp { fill: #ff9fd0; font-weight: 700; } @media (prefers-color-scheme: light) { .cp { fill: #b02a70; } }</style>`);
 }
 
 // ---- 6. stats ---------------------------------------------------------------

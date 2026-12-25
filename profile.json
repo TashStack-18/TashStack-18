@@ -151,27 +151,37 @@
   "hackathons": [
     {
       "name": "Hack in the Hills 2026",
-      "result": "🥉 3rd place of 16,000+",
-      "about": "Project: Bayora",
+      "project": "Bayora",
+      "focus": "AI · Security",
+      "result": "🥉 3rd place",
+      "note": "out of 16,000+",
       "highlight": true
     },
     {
       "name": "Smart India Hackathon",
-      "result": "✅ Qualified for Round 2",
-      "about": "Worked on an AI-driven tourism solution addressing travel discovery, safety and accessibility",
+      "project": "Dishaara",
+      "focus": "AI · Tourism",
+      "result": "✅ Round 2",
+      "note": "qualified",
       "highlight": true
     },
     {
       "name": "IBM Bob 2.0 Hackathon",
-      "about": "Participated in a second IBM Bob innovation challenge and explored AI-powered development workflows"
+      "project": "ChangeRehearsal",
+      "focus": "AI · Dev tools",
+      "result": "Participated"
     },
     {
       "name": "Vivekananda Innovation Hackathon 2026",
-      "about": "Participated in an innovation-focused hackathon and worked on technology-driven problem solving"
+      "project": "",
+      "focus": "Innovation · Tech",
+      "result": "Participated"
     },
     {
       "name": "Build with APAC GDG Challenge",
-      "about": "Built Personal Gemini Journal as part of the APAC GDG Challenge"
+      "project": "Gemini Journal",
+      "focus": "Gemini · Gen AI",
+      "result": "Project built"
     }
   ],
   "learning": [
