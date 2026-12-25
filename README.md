@@ -1,7 +1,7 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=9ed680f7" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=0b34efc5" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stack.svg?v=d33298cf" width="100%" alt="Tech stack: Languages: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS. AI / ML: Generative AI, LLMs, Agentic AI, Prompt Engineering. AI tools: Gemini, Claude, Perplexity, Antigravity IDE. Web: Next.js, NestJS, Flask. Cloud &amp; data: Firebase, Firestore, Google Cloud. Tools: Git, GitHub, VS Code, Google Colab, Canva">
+  <img src="./assets/generated/stack.svg?v=c597feb2" width="100%" alt="Tech stack: Languages: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS. AI / ML: Generative AI, LLMs, Agentic AI, Prompt Engineering. AI tools: Gemini, Claude, Perplexity, Antigravity IDE. Web: Next.js, NestJS, Flask. Cloud &amp; data: Firebase, Google Cloud. Tools: Git, GitHub, VS Code, Google Colab, Canva">
 </p>
 
 <p align="center">
@@ -30,11 +30,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=d706363a" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=830f3408" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=61d995a4" width="100%" alt="223 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=fedc636c" width="100%" alt="224 contributions in the last year">
 </p>
 
 <p align="center">
