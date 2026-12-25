@@ -1,11 +1,11 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=0b34efc5" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=c5d535ad" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/about.svg?v=37262a0d" width="100%" alt="About me: Second-year B.Tech CSE (AI &amp; ML) student at Jain University. Exploring AI and ML, one creative problem at a time. I build projects that turn ideas into practical solutions. Took 🥉 at Hack in the Hills 2026 out of 16,000+. Presentation design that makes complex ideas click. Curious enough to start. Stubborn enough to finish.">
+  <img src="./assets/generated/about.svg?v=eb8c1eea" width="100%" alt="About me: I'm a second-year CSE (AI &amp; ML) student at Jain University who likes turning ideas into things people can actually use. Right now I'm exploring AI and ML, from generative AI and LLMs to agentic AI, alongside full-stack development. I learn by making: a private mood journal, an AI tourism platform, and hackathon builds like Bayora. Away from the code, I enjoy hackathons and presentation design that makes complex ideas click. Curious enough to start. Stubborn enough to finish.">
 </p>
 
 <p align="center">
@@ -30,11 +30,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=830f3408" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=c6c6bb2c" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=fedc636c" width="100%" alt="224 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=43686763" width="100%" alt="225 contributions in the last year">
 </p>
 
 <p align="center">
