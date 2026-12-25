@@ -1,11 +1,11 @@
 <!-- This file is rebuilt automatically. Edit profile.json instead. -->
 
 <p align="center">
-  <img src="./assets/generated/hero.svg?v=c5d535ad" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
+  <img src="./assets/generated/hero.svg?v=1c366240" width="100%" alt="Tashvi Adhlakha: AI &amp; ML · 2nd-year B.Tech CSE · Jain University">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/about.svg?v=eb8c1eea" width="100%" alt="About me: I'm a second-year CSE (AI &amp; ML) student at Jain University who likes turning ideas into things people can actually use. Right now I'm exploring AI and ML, from generative AI and LLMs to agentic AI, alongside full-stack development. I learn by making: a private mood journal, an AI tourism platform, and hackathon builds like Bayora. Away from the code, I enjoy hackathons and presentation design that makes complex ideas click. Curious enough to start. Stubborn enough to finish.">
+  <img src="./assets/generated/about.svg?v=b1aa32e7" width="100%" alt="About me: I'm a second-year CSE (AI &amp; ML) student at Jain University who enjoys turning rough ideas into software people can actually use. I'm exploring AI, LLMs, agentic AI and full-stack development, and I like to understand why something works, not just get it running. Building is how I learn: a private mood journal, an AI tourism and safety platform, and Bayora, which took 🥉 at Hack in the Hills 2026. Beyond class I love hackathons and presentation design. Currently open to AI/ML and software internships, where I can work on real products and keep learning by doing. Curious enough to start. Stubborn enough to finish.">
 </p>
 
 <p align="center">
@@ -13,28 +13,28 @@
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stack.svg?v=c597feb2" width="100%" alt="Tech stack: Languages: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS. AI / ML: Generative AI, LLMs, Agentic AI, Prompt Engineering. AI tools: Gemini, Claude, Perplexity, Antigravity IDE. Web: Next.js, NestJS, Flask. Cloud &amp; data: Firebase, Google Cloud. Tools: Git, GitHub, VS Code, Google Colab, Canva">
+  <img src="./assets/generated/stack.svg?v=008d7c54" width="100%" alt="Tech stack: Languages: Python, Java, C, TypeScript, JavaScript, Rust, HTML, CSS. AI / ML: Generative AI, LLMs, Agentic AI, Prompt Engineering. AI tools: Gemini, Claude, Perplexity, Antigravity IDE, Codex. Web: Next.js, NestJS, Flask. Cloud &amp; data: Firebase, Google Cloud. Tools: Git, GitHub, VS Code, Google Colab, Canva">
 </p>
 
 <p align="center">
   <a href="https://github.com/TashStack-18/MICRO-Operating-System"><img src="./assets/generated/project-micro-os.svg?v=3468b901" width="49%" alt="MICRO OS: A small operating system that schedules tasks, manages memory and runs programs."></a>
   <a href="https://github.com/TashStack-18/mindtrack"><img src="./assets/generated/project-mindtrack.svg?v=36fc880d" width="49%" alt="mindtrack: A private, explainable mood journal with encrypted entries and gentle insights."></a>
-  <img src="./assets/generated/project-dishaara.svg?v=1b08ba44" width="49%" alt="Dishaara: AI tourism platform for safer, smarter, more personal travel across India.">
+  <a href="https://github.com/TashStack-18/SIH-main"><img src="./assets/generated/project-dishaara.svg?v=1b08ba44" width="49%" alt="Dishaara: AI tourism platform for safer, smarter, more personal travel across India."></a>
   <img src="./assets/generated/project-nexora.svg?v=1c44f9a2" width="49%" alt="Nexora: Adaptive learning platform that personalises learning for students.">
   <a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img src="./assets/generated/project-changerehearsal.svg?v=51146535" width="49%" alt="ChangeRehearsal: AI-assisted project exploring smarter software development workflows."></a>
   <a href="https://github.com/TashStack-18/personal-gemini-journal"><img src="./assets/generated/project-gemini-journal.svg?v=a777c830" width="49%" alt="Gemini Journal: AI-powered personal journaling, built for the APAC GDG Challenge."></a>
 </p>
 
 <p align="center">
-  <img src="./assets/generated/hackathons.svg?v=3e6202c5" width="100%" alt="Hackathons: Hack in the Hills 2026 (🥉 3rd place), Smart India Hackathon (✅ Round 2), IBM Bob 2.0 Hackathon (Participated), Vivekananda Innovation Hackathon 2026 (Participated), Build with APAC GDG Challenge (Project built)">
+<a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-title.svg?v=e933ba3f" width="100%" alt="Hackathons and experiences"></a><br><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-trophy.svg?v=1966881a" width="24.11%" alt=""></a><a href="https://github.com/TashStack-18/Bayora_HIH2026"><img align="top" src="./assets/generated/hackathons-win-0.svg?v=9f772c16" width="37.22%" alt="Hack in the Hills 2026: 🥉 3rd place"></a><a href="https://github.com/TashStack-18/SIH-main"><img align="top" src="./assets/generated/hackathons-win-1.svg?v=f4574134" width="38.66%" alt="Smart India Hackathon: ✅ Round 2"></a><br><a href="https://github.com/TashStack-18/CHANGE---REHEARSAL"><img align="top" src="./assets/generated/hackathons-tile-0.svg?v=923a2571" width="34.11%" alt="IBM Bob 2.0 Hackathon: Participated"></a><a href="https://github.com/TashStack-18"><img align="top" src="./assets/generated/hackathons-tile-1.svg?v=12f8eead" width="31.77%" alt="Vivekananda Innovation Hackathon 2026: Participated"></a><a href="https://github.com/TashStack-18/personal-gemini-journal"><img align="top" src="./assets/generated/hackathons-tile-2.svg?v=034843ba" width="34.11%" alt="Build with APAC GDG Challenge: Project built"></a>
 </p>
 
 <p align="center">
-  <img src="./assets/generated/stats.svg?v=c6c6bb2c" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
+  <img src="./assets/generated/stats.svg?v=c60543e1" width="100%" alt="GitHub stats, languages and a 3D contribution calendar">
 </p>
 
 <p align="center">
-  <img src="./assets/generated/graph.svg?v=43686763" width="100%" alt="225 contributions in the last year">
+  <img src="./assets/generated/graph.svg?v=21c20504" width="100%" alt="226 contributions in the last year">
 </p>
 
 <p align="center">
