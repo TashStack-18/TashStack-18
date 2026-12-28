@@ -36,9 +36,9 @@
   <rect x="6" y="6" width="888" height="446" rx="16" fill="url(#wash)" fill-opacity=".07"/>
   <rect x="6" y="6" width="888" height="446" rx="16" pathLength="100" fill="none" stroke="url(#line)" stroke-width="2" class="draw" style="animation-delay:0s"/>
     <text x="30" y="48" class="h">GitHub stats</text>
-    <text x="870" y="46" text-anchor="end" class="s">updated 2026-12-27</text>
+    <text x="870" y="46" text-anchor="end" class="s">updated 2026-12-28</text>
     <text x="30" y="84" class="k">ACTIVITY</text><g class="in" style="animation-delay:0.40s"><circle cx="34" cy="108" r="3.5" fill="url(#line)"/>
-      <text x="48" y="113" class="b">251 commits this year</text></g><g class="in" style="animation-delay:0.52s"><circle cx="34" cy="133" r="3.5" fill="url(#line)"/>
+      <text x="48" y="113" class="b">252 commits this year</text></g><g class="in" style="animation-delay:0.52s"><circle cx="34" cy="133" r="3.5" fill="url(#line)"/>
       <text x="48" y="138" class="b">10 pull requests</text></g><g class="in" style="animation-delay:0.64s"><circle cx="34" cy="158" r="3.5" fill="url(#line)"/>
       <text x="48" y="163" class="b">0 issues</text></g><g class="in" style="animation-delay:0.76s"><circle cx="34" cy="183" r="3.5" fill="url(#line)"/>
       <text x="48" y="188" class="b">Joined Oct 2025</text></g><text x="330" y="84" class="k">COMMUNITY</text><g class="in" style="animation-delay:0.60s"><circle cx="334" cy="108" r="3.5" fill="url(#line)"/>
@@ -47,8 +47,8 @@
       <text x="348" y="163" class="b">Starred 1</text></g><g class="in" style="animation-delay:0.96s"><circle cx="334" cy="183" r="3.5" fill="url(#line)"/>
       <text x="348" y="188" class="b">2 forks</text></g><text x="630" y="84" class="k">BUILDING</text><g class="in" style="animation-delay:0.80s"><circle cx="634" cy="108" r="3.5" fill="url(#line)"/>
       <text x="648" y="113" class="b">12 public repos</text></g><g class="in" style="animation-delay:0.92s"><circle cx="634" cy="133" r="3.5" fill="url(#line)"/>
-      <text x="648" y="138" class="b">30 active days</text></g><g class="in" style="animation-delay:1.04s"><circle cx="634" cy="158" r="3.5" fill="url(#line)"/>
-      <text x="648" y="163" class="b">Current streak: 2 days</text></g><g class="in" style="animation-delay:1.16s"><circle cx="634" cy="183" r="3.5" fill="url(#line)"/>
+      <text x="648" y="138" class="b">31 active days</text></g><g class="in" style="animation-delay:1.04s"><circle cx="634" cy="158" r="3.5" fill="url(#line)"/>
+      <text x="648" y="163" class="b">Current streak: 3 days</text></g><g class="in" style="animation-delay:1.16s"><circle cx="634" cy="183" r="3.5" fill="url(#line)"/>
       <text x="648" y="188" class="b">Best streak: 4 days</text></g>
     <path d="M30 218H870" stroke="url(#wash)" stroke-opacity=".5"/>
     <text x="30" y="246" class="k">MOST USED LANGUAGES</text>
@@ -1462,10 +1462,10 @@
       <path d="M830 375.20000000000005l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#8a7ab0"/>
       <path d="M823.4 378.80000000000007l6.6 3.6v2l-6.6 -3.6z" fill="#8a7ab0"/><path d="M823.4 378.80000000000007l6.6 3.6v2l-6.6 -3.6z" fill="#000" opacity=".22"/>
       <path d="M830 382.40000000000003l6.6 -3.6v2l-6.6 3.6z" fill="#8a7ab0"/><path d="M830 382.40000000000003l6.6 -3.6v2l-6.6 3.6z" fill="#000" opacity=".4"/>
-    </g></g><g class="once" style="animation-delay:1.90s"><g opacity="0.28">
-      <path d="M843.2 375.20000000000005l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#8a7ab0"/>
-      <path d="M836.6 378.80000000000007l6.6 3.6v2l-6.6 -3.6z" fill="#8a7ab0"/><path d="M836.6 378.80000000000007l6.6 3.6v2l-6.6 -3.6z" fill="#000" opacity=".22"/>
-      <path d="M843.2 382.40000000000003l6.6 -3.6v2l-6.6 3.6z" fill="#8a7ab0"/><path d="M843.2 382.40000000000003l6.6 -3.6v2l-6.6 3.6z" fill="#000" opacity=".4"/>
+    </g></g><g class="once" style="animation-delay:1.90s"><g opacity="1">
+      <path d="M843.2 369.20000000000005l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#c9a7ff"/>
+      <path d="M836.6 372.80000000000007l6.6 3.6v8l-6.6 -3.6z" fill="#c9a7ff"/><path d="M836.6 372.80000000000007l6.6 3.6v8l-6.6 -3.6z" fill="#000" opacity=".22"/>
+      <path d="M843.2 376.40000000000003l6.6 -3.6v8l-6.6 3.6z" fill="#c9a7ff"/><path d="M843.2 376.40000000000003l6.6 -3.6v8l-6.6 3.6z" fill="#000" opacity=".4"/>
     </g></g><g class="once" style="animation-delay:1.77s"><g opacity="0.28">
       <path d="M770.5999999999999 378.8l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#8a7ab0"/>
       <path d="M763.9999999999999 382.40000000000003l6.6 3.6v2l-6.6 -3.6z" fill="#8a7ab0"/><path d="M763.9999999999999 382.40000000000003l6.6 3.6v2l-6.6 -3.6z" fill="#000" opacity=".22"/>
@@ -1486,6 +1486,10 @@
       <path d="M823.4 378.8l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#8a7ab0"/>
       <path d="M816.8 382.40000000000003l6.6 3.6v2l-6.6 -3.6z" fill="#8a7ab0"/><path d="M816.8 382.40000000000003l6.6 3.6v2l-6.6 -3.6z" fill="#000" opacity=".22"/>
       <path d="M823.4 386l6.6 -3.6v2l-6.6 3.6z" fill="#8a7ab0"/><path d="M823.4 386l6.6 -3.6v2l-6.6 3.6z" fill="#000" opacity=".4"/>
+    </g></g><g class="once" style="animation-delay:1.90s"><g opacity="0.28">
+      <path d="M836.5999999999999 378.8l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#8a7ab0"/>
+      <path d="M829.9999999999999 382.40000000000003l6.6 3.6v2l-6.6 -3.6z" fill="#8a7ab0"/><path d="M829.9999999999999 382.40000000000003l6.6 3.6v2l-6.6 -3.6z" fill="#000" opacity=".22"/>
+      <path d="M836.5999999999999 386l6.6 -3.6v2l-6.6 3.6z" fill="#8a7ab0"/><path d="M836.5999999999999 386l6.6 -3.6v2l-6.6 3.6z" fill="#000" opacity=".4"/>
     </g></g><g class="once" style="animation-delay:1.80s"><g opacity="0.28">
       <path d="M777.2 382.4l6.6 3.6l-6.6 3.6l-6.6 -3.6z" fill="#8a7ab0"/>
       <path d="M770.6 386l6.6 3.6v2l-6.6 -3.6z" fill="#8a7ab0"/><path d="M770.6 386l6.6 3.6v2l-6.6 -3.6z" fill="#000" opacity=".22"/>
@@ -1527,4 +1531,4 @@
       <path d="M790.4 351.80000000000007l6.6 3.6v47l-6.6 -3.6z" fill="#ff5fae"/><path d="M790.4 351.80000000000007l6.6 3.6v47l-6.6 -3.6z" fill="#000" opacity=".22"/>
       <path d="M797 355.40000000000003l6.6 -3.6v47l-6.6 3.6z" fill="#ff5fae"/><path d="M797 355.40000000000003l6.6 -3.6v47l-6.6 3.6z" fill="#000" opacity=".4"/>
     </g></g>
-    <text x="30" y="430" class="s">Busiest day: 63 · Average on active days: 9.1</text></svg>
+    <text x="30" y="430" class="s">Busiest day: 63 · Average on active days: 8.8</text></svg>
